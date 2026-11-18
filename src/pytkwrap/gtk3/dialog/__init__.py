@@ -8,7 +8,7 @@ and never through this __init__.py to avoid circular imports.
 """
 
 # pytkwrap Local Imports
-from ._protocols import _AboutDialogHost
+from ._protocols import _AboutDialogHost, _AppChooserDialogHost
 from .aboutdialog import GTK3AboutDialog
 from .appchooserdialog import GTK3AppChooserDialog
 from .dialog import GTK3Dialog
@@ -22,4 +22,5 @@ __all__ = [
     "GTK3MessageDialog",
     "GTK3NativeDialog",
     "_AboutDialogHost",
+    "_AppChooserDialogHost",
 ]

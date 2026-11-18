@@ -47,3 +47,21 @@ class _AboutDialogHost(Protocol):
     def set_website(self, website: str | None) -> None: ...
     def set_website_label(self, website_label: str) -> None: ...
     def set_wrap_license(self, wrap_license: bool) -> None: ...
+
+
+class _AppChooserDialogHost(Protocol):
+    """Methods the mixin expects the concrete widget to provide."""
+
+    dic_properties: GTK3WidgetProperties
+    flags: Gtk.DialogFlags
+
+    # pytkwrap-specific methods.
+    def do_set_properties(
+        self,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
+    ) -> None: ...
+
+    # Gtk3 API methods.
+    def set_heading(self, heading: str) -> None: ...
