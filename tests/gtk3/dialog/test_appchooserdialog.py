@@ -9,7 +9,7 @@ import pytest
 
 # pytkwrap Package Imports
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, GdkPixbuf, Gio, Gtk
+from pytkwrap.gtk3._libs import Gio, Gtk
 from pytkwrap.gtk3.dialog import GTK3AppChooserDialog
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 from tests.gtk3.conftest import BaseGTK3GObjectTests
@@ -89,6 +89,12 @@ class TestGTK3AppChooserDialog(BaseGTK3GObjectTests):
         dut = self.make_dut(gfile=_gfile)
 
         assert dut.do_get_property("gfile") == _gfile
+
+    @pytest.mark.unit
+    def test_init_with_flags(self):
+        dut = self.make_dut(flags=Gtk.DialogFlags.MODAL)
+
+        assert dut.flags == Gtk.DialogFlags.MODAL
 
     @pytest.mark.unit
     @pytest.mark.filterwarnings(
