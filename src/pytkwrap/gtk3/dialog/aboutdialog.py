@@ -1,16 +1,24 @@
 """The pytkwrap GTK3AboutDialog module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.AboutDialog.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING
 
 # pytkwrap Package Imports
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.dialog.dialog import GTK3DialogMixin
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
+
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _AboutDialogHost
 
 
 class GTK3AboutDialogMixin(GTK3DialogMixin):
@@ -18,7 +26,13 @@ class GTK3AboutDialogMixin(GTK3DialogMixin):
 
     Notes
     -----
-    GTK3AboutDialog passes no widgets to its callback function.
+    The following Gtk.AboutDialog methods are not wrapped in a convenience layer, but
+    may be called directly:
+
+        * add_credit_section(section_name, people)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/AboutDialog.html for
+    details on these methods.
     """
 
     _GTK3_ABOUTDIALOG_PROPERTIES = GTK3WidgetProperties(
@@ -53,8 +67,10 @@ class GTK3AboutDialogMixin(GTK3DialogMixin):
         self.dic_properties.update(self._GTK3_ABOUTDIALOG_PROPERTIES)
 
     def do_set_properties(
-        self,
-        properties: Mapping[str, object] | list[list | tuple],
+        self: _AboutDialogHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3AboutDialog-specific properties.
 
@@ -65,7 +81,7 @@ class GTK3AboutDialogMixin(GTK3DialogMixin):
             tuples with the property values to set for the GTK3AboutDialog.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
         self.set_artists(self.dic_properties["artists"])
         self.set_authors(self.dic_properties["authors"])
