@@ -65,3 +65,20 @@ class _AppChooserDialogHost(Protocol):
 
     # Gtk3 API methods.
     def set_heading(self, heading: str) -> None: ...
+
+
+class _DialogHost(Protocol):
+    """Methods the mixin expects the concrete widget to provide."""
+
+    dic_handler_id: dict[str, int]
+    dic_properties: GTK3WidgetProperties
+
+    # pytkwrap-specific managed attributes.
+    @property
+    def content_area(self) -> Gtk.Box: ...
+    @property
+    def header_bar(self) -> Gtk.HeaderBar: ...
+
+    # Gtk3 API methods.
+    def get_content_area(self) -> Gtk.Box: ...
+    def get_header_bar(self) -> Gtk.HeaderBar: ...
