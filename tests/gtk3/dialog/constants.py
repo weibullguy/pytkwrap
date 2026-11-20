@@ -82,7 +82,7 @@ EXPECTED_DIALOG_METHODS = [
     "set_default_response",
     "set_response_sensitive",
 ]
-EXPECTED_DIALOG_PROPERTIES = {"use_header_bar": -1}
+EXPECTED_DIALOG_PROPERTIES = {"use_header_bar": False}
 
 EXPECTED_MESSAGEDIALOG_METHODS = [
     "format_secondary_markup",

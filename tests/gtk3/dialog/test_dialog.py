@@ -9,7 +9,7 @@ import pytest
 
 # pytkwrap Package Imports
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, GdkPixbuf, Gtk
+from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.dialog import GTK3Dialog
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 from tests.gtk3.conftest import BaseGTK3GObjectTests
@@ -86,7 +86,7 @@ class TestGTK3Dialog(BaseGTK3GObjectTests):
         dut.do_set_properties(GTK3WidgetProperties())
 
         assert dut.dic_properties == self.expected_properties
-        assert dut.do_get_property("use_header_bar") == -1
+        assert not dut.do_get_property("use_header_bar")
 
     @pytest.mark.unit
     def test_do_set_properties(self):
@@ -95,3 +95,17 @@ class TestGTK3Dialog(BaseGTK3GObjectTests):
         dut.do_set_properties(GTK3WidgetProperties(use_header_bar=True))
 
         assert dut.do_get_property("use_header_bar")
+
+    @pytest.mark.unit
+    def test_content_area(self):
+        """Should return the GTK3Dialog content area."""
+        dut = self.make_dut()
+
+        assert isinstance(dut.content_area, Gtk.Box)
+
+    @pytest.mark.unit
+    def test_header_bar(self):
+        """Should return the GTK3Dialog header bar."""
+        dut = self.make_dut(use_header_bar=True)
+
+        assert isinstance(dut.header_bar, Gtk.HeaderBar)
