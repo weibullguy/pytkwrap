@@ -1,24 +1,37 @@
 """The pytkwrap GTK3MessageDialog module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.MessageDialog.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING
 
 # pytkwrap Package Imports
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.dialog.dialog import GTK3DialogMixin
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _MessageDialogHost
+
 
 class GTK3MessageDialogMixin(GTK3DialogMixin):
-    """Mixin class for GTK3MessageDialog."""
+    """Mixin class for GTK3MessageDialog.
+
+    Attributes
+    ----------
+    _GTK3_MESSAGEDIALOG_PROPERTIES : GTK3WidgetProperties
+        GTK3MessageDialog-specific properties.
+    """
 
     _GTK3_MESSAGEDIALOG_PROPERTIES = GTK3WidgetProperties(
         buttons=Gtk.ButtonsType.NONE,
-        message_area=None,
         message_type=Gtk.MessageType.INFO,
         secondary_text=None,
         secondary_use_markup=False,
@@ -34,8 +47,10 @@ class GTK3MessageDialogMixin(GTK3DialogMixin):
         self.dic_properties.update(self._GTK3_MESSAGEDIALOG_PROPERTIES)
 
     def do_set_properties(
-        self,
-        properties: Mapping[str, object] | list[list | tuple],
+        self: _MessageDialogHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3MessageDialog-specific properties.
 
@@ -46,20 +61,29 @@ class GTK3MessageDialogMixin(GTK3DialogMixin):
             tuples with the property values to set for the GTK3MessageDialog.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
         if self.dic_properties["use_markup"]:
             self.set_markup(self.dic_properties["text"])
 
-        for _property in [
-            "message_type",
-            "secondary_text",
-            "secondary_use_markup",
-            "use_markup",
-        ]:
-            self.set_property(
-                _property.replace("_", "-"), self.dic_properties[_property]
-            )
+        self.set_property("message-type", self.dic_properties["message_type"])
+        self.set_property("secondary-text", self.dic_properties["secondary_text"])
+        self.set_property(
+            "secondary-use-markup",
+            self.dic_properties["secondary_use_markup"],
+        )
+        self.set_property("use-markup", self.dic_properties["use_markup"])
+
+    @property
+    def message_area(self: _MessageDialogHost) -> Gtk.Box:
+        """The Gtk.Box that holds the dialog's labels.
+
+        Returns
+        -------
+        Gtk.Box
+            The Gtk.Box that holds the dialog's primary and secondary labels.
+        """
+        return self.get_message_area()
 
 
 class GTK3MessageDialog(Gtk.MessageDialog, GTK3MessageDialogMixin):

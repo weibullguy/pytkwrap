@@ -82,3 +82,26 @@ class _DialogHost(Protocol):
     # Gtk3 API methods.
     def get_content_area(self) -> Gtk.Box: ...
     def get_header_bar(self) -> Gtk.HeaderBar: ...
+
+
+class _MessageDialogHost(Protocol):
+    """Methods the mixin expects the concrete widget to provide."""
+
+    dic_properties: GTK3WidgetProperties
+
+    # pytkwrap-specific methods.
+    def do_set_properties(
+        self,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
+    ) -> None: ...
+
+    # pytkwrap-specific managed attributes.
+    @property
+    def message_area(self) -> Gtk.Box: ...
+
+    # Gtk3 API methods.
+    def get_message_area(self) -> Gtk.Box: ...
+    def set_markup(self, markup: str | None) -> None: ...
+    def set_property(self, property_name: str, value) -> None: ...
