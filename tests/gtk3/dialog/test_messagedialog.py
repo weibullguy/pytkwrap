@@ -9,7 +9,7 @@ import pytest
 
 # pytkwrap Package Imports
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, GdkPixbuf, Gio, Gtk
+from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.dialog import GTK3MessageDialog
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 from tests.gtk3.conftest import BaseGTK3GObjectTests
@@ -105,7 +105,6 @@ class TestGTK3MessageDialog(BaseGTK3GObjectTests):
 
         assert dut.dic_properties == self.expected_properties
         assert dut.do_get_property("buttons") == Gtk.ButtonsType.NONE
-        assert dut.do_get_property("message_area") is None
         assert dut.do_get_property("message_type") == Gtk.MessageType.INFO
         assert dut.do_get_property("secondary_text") is None
         assert not dut.do_get_property("secondary_use_markup")
@@ -127,10 +126,27 @@ class TestGTK3MessageDialog(BaseGTK3GObjectTests):
             )
         )
 
-        assert isinstance(dut.get_property("message_area"), Gtk.Widget)
-        assert isinstance(dut.get_message_area(), Gtk.Widget)
         assert dut.get_property("message_type") == Gtk.MessageType.ERROR
         assert dut.get_property("secondary_text") == "Secondary Text"
         assert dut.get_property("secondary_use_markup")
         assert dut.get_property("text") == "Test Text"
         assert dut.get_property("use_markup")
+
+    @pytest.mark.unit
+    def test_message_area(self):
+        """Should return the Gtk.Box that is the message area."""
+        dut = self.make_dut()
+        dut.do_set_properties(
+            GTK3WidgetProperties(
+                buttons=Gtk.ButtonsType.OK_CANCEL,
+                message_type=Gtk.MessageType.ERROR,
+                secondary_text="Secondary Text",
+                secondary_use_markup=True,
+                text="Test Text",
+                use_markup=True,
+            )
+        )
+
+        assert isinstance(dut.message_area, Gtk.Box)
+        assert isinstance(dut.get_message_area(), Gtk.Box)
+        assert dut.message_area == dut.get_message_area()

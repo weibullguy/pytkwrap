@@ -92,11 +92,11 @@ EXPECTED_MESSAGEDIALOG_METHODS = [
 ]
 EXPECTED_MESSAGEDIALOG_PROPERTIES = {
     "buttons": Gtk.ButtonsType.NONE,
-    "message_area": None,
     "message_type": Gtk.MessageType.INFO,
     "secondary_text": None,
     "secondary_use_markup": False,
     "text": "",
+    "use_header_bar": -1,
     "use_markup": False,
 }
 
