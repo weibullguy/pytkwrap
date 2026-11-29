@@ -13,6 +13,7 @@ from ._protocols import (
     _AppChooserDialogHost,
     _DialogHost,
     _MessageDialogHost,
+    _NativeDialogHost,
 )
 from .aboutdialog import GTK3AboutDialog
 from .appchooserdialog import GTK3AppChooserDialog
@@ -30,4 +31,5 @@ __all__ = [
     "_AppChooserDialogHost",
     "_DialogHost",
     "_MessageDialogHost",
+    "_NativeDialogHost",
 ]

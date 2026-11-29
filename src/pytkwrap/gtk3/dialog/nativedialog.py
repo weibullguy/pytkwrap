@@ -1,23 +1,34 @@
 """The pytkwrap GTK3NativeDialog module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.nativeDialog.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING
 
 # pytkwrap Package Imports
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.mixins import GTK3GObjectMixin, GTK3WidgetProperties
 
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _NativeDialogHost
+
 
 class GTK3NativeDialogMixin(GTK3GObjectMixin):
     """Mixin class for GTK3NativeDialog.
 
-    Notes
-    -----
-    GTK3NativeDialog passes no widgets to its callback function.
+    Attributes
+    ----------
+    _GTK3_NATIVEDIALOG_PROPERTIES : GTK3WidgetProperties
+        GTK3NativeDialog-specific properties.
+    _GTK3_NATIVEDIALOG_SIGNALS : list[str]
+        List of GTK3NativeDialog-specific signals.
     """
 
     _GTK3_NATIVEDIALOG_PROPERTIES = GTK3WidgetProperties(
@@ -41,8 +52,10 @@ class GTK3NativeDialogMixin(GTK3GObjectMixin):
         self.dic_properties = dict(self._GTK3_NATIVEDIALOG_PROPERTIES)
 
     def do_set_properties(
-        self,
-        properties: Mapping[str, object] | list[list | tuple],
+        self: _NativeDialogHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3NativeDialog-specific properties.
 
@@ -53,7 +66,7 @@ class GTK3NativeDialogMixin(GTK3GObjectMixin):
             tuples with the property values to set for the GTK3NativeDialog.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
         self.set_modal(self.dic_properties["modal"])
         self.set_transient_for(self.dic_properties["transient_for"])
