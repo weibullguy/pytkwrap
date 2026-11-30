@@ -52,7 +52,6 @@ class GTK3FileChooserMixin:
         * remove_shortcut_folder_uri(uri)
         * select_all()
         * set_current_name(name)
-        * set_select_multiple(select_multiple)
         * unselect_all()
 
     Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/FileChooser.html for
@@ -118,6 +117,7 @@ class GTK3FileChooserMixin:
         )
         self.set_local_only(self.dic_properties["local_only"])
         self.set_preview_widget_active(self.dic_properties["preview_widget_active"])
+        self.set_select_multiple(self.dic_properties["select_multiple"])
         self.set_show_hidden(self.dic_properties["show_hidden"])
         self.set_use_preview_label(self.dic_properties["use_preview_label"])
 
