@@ -1,8 +1,9 @@
 # pylint: disable=unused-import
 """The pytkwrap GTK3 GObject library module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk3 widgets.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
 # Standard Library Imports
@@ -18,13 +19,7 @@ try:
     gi.require_version("Gtk", "3.0")
 
     # Third Party Imports
-    from gi.repository import Gdk  # noqa
-    from gi.repository import GdkPixbuf  # noqa
-    from gi.repository import Gio  # noqa
-    from gi.repository import GLib  # noqa
-    from gi.repository import GObject  # noqa
-    from gi.repository import Gtk  # noqa
-    from gi.repository import Pango  # noqa
+    from gi.repository import Gdk, GdkPixbuf, Gio, GLib, GObject, Gtk, Pango  # noqa
 
 except (ImportError, ValueError):
     print("Failed to import package gi; exiting.")

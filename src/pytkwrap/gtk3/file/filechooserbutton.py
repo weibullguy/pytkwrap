@@ -42,21 +42,26 @@ class GTK3FileChooserButtonMixin(GTK3BoxMixin):
         * add_shortcut_folder_uri(uri)
         * get_choice(id)
         * get_current_name()
-        * get_filenames() [GTK3FileChooserButton can not select multiple files]
-        * get_files() [GTK3FileChooserButton can not select multiple files]
-        * get_uris() [GTK3FileChooserButton can not select multiple files]
+        * get_filenames() +
+        * get_files() +
+        * get_uris() +
         * list_shortcut_folder_uris()
         * list_shortcut_folders()
         * remove_choice(id)
         * remove_filter(filter)
         * remove_shortcut_folder(folder)
         * remove_shortcut_folder_uri(uri)
-        * select_all() [GTK3FileChooserButton can not select multiple files]
+        * select_all() +
         * set_current_name(name)
-        * unselect_all() [GTK3FileChooserButton can not select multiple files]
+        * set_select_multiple(select_multiple) +
+        * unselect_all() +
 
     Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/FileChooser.html for
     details on these methods.
+
+    The GTK3FileChooserButton cannot select multiple files, thus all the
+    Gtk.FileChooser methods that deal with multiply selected files (those marked with
+    a +) should not be used.
     """
 
     _GTK3_FILECHOOSERBUTTON_PROPERTIES = GTK3WidgetProperties(
@@ -69,12 +74,20 @@ class GTK3FileChooserButtonMixin(GTK3BoxMixin):
         local_only=True,
         preview_widget=None,
         preview_widget_active=True,
+        select_multiple=False,
         show_hidden=False,
         title="Select a File",
         use_preview_label=True,
         width_chars=-1,
     )
-    _GTK3_FILECHOOSERBUTTON_SIGNALS = ["file-set"]
+    _GTK3_FILECHOOSERBUTTON_SIGNALS = [
+        "confirm-overwrite",
+        "current-folder-changed",
+        "file-activated",
+        "file-set",
+        "selection-changed",
+        "update-preview",
+    ]
 
     def __init__(self, **kwargs) -> None:
         """Initialize an instance of the GTK3FileChooserButton mixin."""
