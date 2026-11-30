@@ -9,6 +9,7 @@ and never through this __init__.py to avoid circular imports.
 """
 
 # pytkwrap Local Imports
+from ._protocols import _FileChooserButtonHost
 from .filechooserbutton import GTK3FileChooserButton
 from .filechooserdialog import GTK3FileChooserDialog
 from .filechoosernative import GTK3FileChooserNative
@@ -27,4 +28,5 @@ __all__ = (
     "GTK3RecentChooserDialog",
     "GTK3RecentFilter",
     "GTK3RecentManager",
+    "_FileChooserButtonHost",
 )

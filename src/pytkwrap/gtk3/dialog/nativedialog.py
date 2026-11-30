@@ -1,6 +1,6 @@
 """The pytkwrap GTK3NativeDialog module.
 
-Convenience wrapper for working with Gtk.nativeDialog.
+Convenience wrapper for working with Gtk.NativeDialog.
 
 .. moduleauthor:: Doyle "weibullguy" Rowland
 """

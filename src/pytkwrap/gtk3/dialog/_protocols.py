@@ -1,5 +1,5 @@
 # pylint: disable=missing-function-docstring
-"""The pytkwrap container protocols module.
+"""The pytkwrap dialog protocols module.
 
 .. moduleauthor:: Doyle "weibullguy" Rowland
 """
