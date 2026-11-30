@@ -43,7 +43,6 @@ from tests.gtk3.file.constants import (
 
 
 @pytest.mark.usefixtures("skip_if_not_isolated")
-@pytest.mark.usefixtures("suppress_stderr")
 class TestGTK3FileChooserButton(BaseGTK3GObjectTests):
     """Test class for the GTK3FileChooserButton class."""
 
@@ -79,7 +78,8 @@ class TestGTK3FileChooserButton(BaseGTK3GObjectTests):
     ):
         return self.widget_class(title, action, dialog)
 
-    def on_update_preview(self, file_chooser):
+    @staticmethod
+    def on_update_preview(file_chooser):
         assert isinstance(file_chooser, GTK3FileChooserButton)
 
     @pytest.mark.unit
@@ -107,7 +107,8 @@ class TestGTK3FileChooserButton(BaseGTK3GObjectTests):
         assert isinstance(dut, GTK3FileChooserButton)
 
     @pytest.mark.unit
-    def test_do_set_properties_default(self):
+    @pytest.mark.filter_gtk_messages("do not support selecting multiple files.")
+    def test_do_set_properties_default(self, filter_gtk_messages):
         """Should set properties to default values when passed an empty
         GTK3WidgetProperties."""
         dut = self.make_dut()
@@ -129,7 +130,8 @@ class TestGTK3FileChooserButton(BaseGTK3GObjectTests):
         assert dut.do_get_property("width_chars") == -1
 
     @pytest.mark.unit
-    def test_do_set_properties(self):
+    @pytest.mark.filter_gtk_messages("do not support selecting multiple files.")
+    def test_do_set_properties(self, filter_gtk_messages):
         """Should set properties to the values passed in the GTK3WidgetProperties."""
         _dialog = GTK3Dialog()
         _extra_widget = GTK3Label()

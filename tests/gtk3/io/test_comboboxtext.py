@@ -292,7 +292,7 @@ class TestGTK3ComboBoxText(BaseGTK3DataWidgetTests):
 
     @pytest.mark.unit
     @pytest.mark.filterwarnings("ignore:gtk_combo_box_text_remove")
-    def test_do_clear_all(self, filter_stderr):
+    def test_do_clear_all(self, filter_gtk_messages):
         """Clear all entries in the GTK3ComboBoxText."""
         _model = Gtk.ListStore(GObject.TYPE_STRING)
         dut = self.make_dut(model=_model)
@@ -347,7 +347,7 @@ class TestGTK3ComboBoxText(BaseGTK3DataWidgetTests):
 
     @pytest.mark.unit
     @pytest.mark.filterwarnings("ignore:gtk_combo_box_set_id_column")
-    def test_do_add_entry_with_ident(self, filter_stderr):
+    def test_do_add_entry_with_ident(self, filter_gtk_messages):
         """Add an entry to the GTK3ComboBoxText at position with an id."""
         _model = Gtk.ListStore(GObject.TYPE_STRING, GObject.TYPE_STRING)
         dut = self.make_dut(model=_model)

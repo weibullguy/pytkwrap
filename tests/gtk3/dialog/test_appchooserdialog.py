@@ -84,7 +84,7 @@ class TestGTK3AppChooserDialog(BaseGTK3GObjectTests):
     @pytest.mark.unit
     @pytest.mark.filterwarnings("ignore:g_file_info_get_content_type")
     @pytest.mark.filterwarnings("ignore:g_object_unref:Warning")
-    def test_init_with_gfile(self, filter_stderr):
+    def test_init_with_gfile(self, filter_gtk_messages):
         _gfile = Gio.File.new_for_path("../data/pytkwrap.png")
         dut = self.make_dut(gfile=_gfile)
 
@@ -100,7 +100,7 @@ class TestGTK3AppChooserDialog(BaseGTK3GObjectTests):
     @pytest.mark.filterwarnings(
         "ignore:Gtk.Window.set_opacity is deprecated:DeprecationWarning"
     )
-    def test_do_set_properties_default(self, filter_stderr):
+    def test_do_set_properties_default(self, filter_gtk_messages):
         """Should set properties to default values when passed an empty
         GTK3WidgetProperties."""
         dut = self.make_dut()

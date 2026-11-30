@@ -71,7 +71,7 @@ class TestGTK3ShortcutsWindow(BaseGTK3GObjectTests):
     @pytest.mark.filterwarnings(
         "ignore:Gtk.Window.set_opacity is deprecated:DeprecationWarning"
     )
-    def test_do_set_properties_default(self, filter_stderr):
+    def test_do_set_properties_default(self, filter_gtk_messages):
         """Should set properties to default values when passed an empty
         GTK3WidgetProperties."""
         dut = self.make_dut()

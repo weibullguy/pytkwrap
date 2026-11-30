@@ -1,6 +1,5 @@
 # Standard Library Imports
 import os
-import sys
 import tempfile
 
 # Third Party Imports
@@ -27,7 +26,8 @@ def pytest_configure(config):
     """Register custom markers to avoid PytestUnknownMarkWarning."""
     config.addinivalue_line(
         "markers",
-        "filter_warning(string): filter stderr lines containing the specified string",
+        "filter_gtk_messages(*strings): hide GLib/GTK log messages containing any of "
+        "the specified strings; may be stacked",
     )
 
 
@@ -42,18 +42,43 @@ def skip_if_not_isolated(request):
         )
 
 
-@pytest.fixture(scope="class")
-def filter_stderr(request):
-    """Function-scoped fixture that filters stderr lines based on a pytest mark.
+@pytest.fixture(scope="function")
+def filter_gtk_messages(request):
+    """Hide GLib/GTK log messages (Gtk-WARNING, Gtk-CRITICAL, etc.) during a test.
+
+    GLib's C code writes these messages directly to file descriptor 2, so neither
+    pytest.mark.filterwarnings nor replacing sys.stderr can hide them.  This fixture
+    temporarily redirects fd 2 to a temporary file and, when the test finishes, writes
+    back only the lines that should be kept.
+
+    Messages containing any string passed to the filter_gtk_messages mark are hidden;
+    all other output is written back to stderr unchanged.  Requested without the mark,
+    nothing is hidden.
 
     Usage:
-        @pytest.mark.filter_stderr("g_object_notify")
-        def test_my_widget(self, filter_stderr_marker):
+        @pytest.mark.filter_gtk_messages("do not support selecting multiple files")
+        def test_my_widget(self, filter_gtk_messages):
             ...
+
+        # Several messages: pass several strings (or a list), stack the mark, or both.
+        @pytest.mark.filter_gtk_messages("g_object_notify", "set_opacity")
+        @pytest.mark.filter_gtk_messages(["assertion 'text_column >= 0' failed"])
+        def test_my_other_widget(self, filter_gtk_messages):
+            ...
+
+    Notes
+    -----
+    Only works when pytest is run with -s (as the hatch test scripts do).  Under
+    pytest's default fd-level capture, pytest re-points fd 2 at its own capture file
+    when the test body starts, so the messages go to pytest's captured output instead.
     """
-    # Get the marker argument; default to None if not present
-    marker = request.node.get_closest_marker("filter_stderr")
-    filter_string = marker.args[0] if marker and marker.args else None
+    # Collect the strings from every filter_gtk_messages mark on the test (and its
+    # class/module), accepting both individual strings and lists/tuples of strings.
+    filter_strings: list[bytes] = []
+    for marker in request.node.iter_markers("filter_gtk_messages"):
+        for arg in marker.args:
+            items = arg if isinstance(arg, (list, tuple)) else [arg]
+            filter_strings.extend(str(item).encode() for item in items)
 
     original_stderr_fd = os.dup(2)
 
@@ -66,17 +91,26 @@ def filter_stderr(request):
             os.close(original_stderr_fd)
 
             temp_file.seek(0)
-            captured_lines = temp_file.readlines()
-
-            for line in captured_lines:
-                if isinstance(line, bytes):
-                    line = line.decode("utf-8", errors="replace")
-
-                # Filter only if the mark was provided and the line contains the string
-                if filter_string and filter_string in line:
+            pending_blank = b""
+            for line in temp_file.readlines():
+                # GLib precedes each message with a blank line.  Hold it until we know
+                # whether the message that follows is kept, so hidden messages don't
+                # leave stray blank lines behind.
+                if not line.strip():
+                    pending_blank += line
                     continue
 
-                sys.stderr.write(line)
+                if any(_string in line for _string in filter_strings):
+                    pending_blank = b""
+                    continue
+
+                # Write to fd 2, not sys.stderr, which may have been replaced by the
+                # suppress_stderr fixture.
+                os.write(2, pending_blank + line)
+                pending_blank = b""
+
+            if pending_blank:
+                os.write(2, pending_blank)
 
 
 class BaseGTK3GObjectTests(TestPyTkWrapMixin):

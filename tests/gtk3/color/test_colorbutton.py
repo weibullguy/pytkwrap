@@ -43,7 +43,7 @@ from tests.gtk3.container.constants import (
 
 
 @pytest.mark.filter_warning("gtk_color_chooser_set_rgba")
-@pytest.mark.usefixtures("filter_stderr")
+@pytest.mark.usefixtures("filter_gtk_messages")
 @pytest.mark.usefixtures("suppress_stderr")
 class TestGTK3ColorButton(BaseGTK3DataWidgetTests):
     """Test class for the GTK3ColorButton."""
@@ -177,7 +177,7 @@ class TestGTK3ColorButton(BaseGTK3DataWidgetTests):
 
     @pytest.mark.unit
     @pytest.mark.filterwarnings("ignore:g_object_notify:Warning")
-    def test_do_set_properties(self, filter_stderr):
+    def test_do_set_properties(self, filter_gtk_messages):
         """Should set properties to the values passed in the GTK3WidgetProperties."""
         dut = self.make_dut()
         dut.do_set_properties(

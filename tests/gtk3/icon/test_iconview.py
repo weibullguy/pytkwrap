@@ -12,7 +12,7 @@ import pytest
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.icon import GTK3IconView
 from pytkwrap.gtk3.mixins import GTK3WidgetAttributes, GTK3WidgetProperties
-from tests.gtk3.conftest import BaseGTK3GObjectTests, filter_stderr
+from tests.gtk3.conftest import BaseGTK3GObjectTests, filter_gtk_messages
 from tests.gtk3.constants import (
     EXPECTED_GOBJECT_ATTRIBUTES,
     EXPECTED_GOBJECT_HANDLER_IDS,
@@ -34,7 +34,7 @@ from tests.gtk3.icon.constants import (
 )
 
 
-@pytest.mark.usefixtures("filter_stderr")
+@pytest.mark.usefixtures("filter_gtk_messages")
 @pytest.mark.usefixtures("suppress_stderr")
 class TestGTK3IconView(BaseGTK3GObjectTests):
     """Test class for the GTK3IconView class."""
@@ -100,7 +100,7 @@ class TestGTK3IconView(BaseGTK3GObjectTests):
 
     @pytest.mark.unit
     @pytest.mark.filterwarnings("ignore:gtk_list_store_get_column_type")
-    def test_do_set_properties(self, filter_stderr):
+    def test_do_set_properties(self, filter_gtk_messages):
         """Should set properties to the values passed in the GTK3WidgetProperties."""
         _model = Gtk.ListStore()
 

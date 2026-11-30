@@ -200,7 +200,7 @@ class TestGTK3ComboBox(BaseGTK3DataWidgetTests):
 
     @pytest.mark.unit
     @pytest.mark.filterwarnings("ignore:gtk_combo_box_set_entry_text_column")
-    def test_do_set_properties_default(self, filter_stderr):
+    def test_do_set_properties_default(self, filter_gtk_messages):
         """Should set properties to default values when passed an empty
         GTK3WidgetProperties."""
         dut = self.make_dut()
@@ -234,7 +234,7 @@ class TestGTK3ComboBox(BaseGTK3DataWidgetTests):
 
     @pytest.mark.unit
     @pytest.mark.filterwarnings("ignore:gtk_combo_box_set_entry_text_column")
-    def test_do_set_properties(self, filter_stderr, compound_combo):
+    def test_do_set_properties(self, filter_gtk_messages, compound_combo):
         """Should set properties to the values passed in the GTK3WidgetProperties."""
         compound_combo.do_set_properties(
             GTK3WidgetProperties(

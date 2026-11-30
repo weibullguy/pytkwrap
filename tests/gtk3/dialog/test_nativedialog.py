@@ -52,7 +52,7 @@ class TestGTK3NativeDialog(BaseGTK3GObjectTests):
 
     @pytest.mark.unit
     @pytest.mark.filterwarnings("ignore:gtk_native_dialog_show")
-    def test_do_set_properties(self, filter_stderr):
+    def test_do_set_properties(self, filter_gtk_messages):
         """Should set properties to the values passed in the GTK3WidgetProperties."""
         _window = Gtk.Window()
 

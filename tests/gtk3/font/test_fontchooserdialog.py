@@ -41,7 +41,7 @@ from tests.gtk3.window.constants import (
 
 
 @pytest.mark.usefixtures("skip_if_not_isolated")
-@pytest.mark.usefixtures("filter_stderr")
+@pytest.mark.usefixtures("filter_gtk_messages")
 class TestGTK3FontChooserDialog(BaseGTK3GObjectTests):
     """Test class for the GTK3FontChooserDialog class."""
 
