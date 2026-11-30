@@ -32,6 +32,20 @@ def suppress_stderr():
 
 
 @pytest.fixture(scope="function")
+def data_folder():
+    _parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    _data_folder = os.path.join(_parent_dir, "tests/data")
+    return _data_folder
+
+
+@pytest.fixture(scope="function")
+def image_file():
+    _parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    _image = os.path.join(_parent_dir, "data/pytkwrap.png")
+    return _image
+
+
+@pytest.fixture(scope="function")
 def text_file():
     _parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     _text = os.path.join(_parent_dir, "data/pytkwrap.txt")

@@ -6,8 +6,18 @@ EXPECTED_FILECHOOSERBUTTON_METHODS = [
     "set_width_chars",
 ]
 EXPECTED_FILECHOOSERBUTTON_PROPERTIES = {
+    "action": 0,
+    "create_folders": True,
     "dialog": None,
+    "do_overwrite_confirmation": False,
+    "extra_widget": None,
+    "filter": None,
+    "local_only": True,
+    "preview_widget": None,
+    "preview_widget_active": True,
+    "show_hidden": False,
     "title": "Select a File",
+    "use_preview_label": True,
     "width_chars": -1,
 }
 

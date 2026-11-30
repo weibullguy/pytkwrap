@@ -11,7 +11,7 @@ from pubsub import pub
 from pytkwrap.exceptions import UnkSignalError, WrongTypeError
 
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import GObject, Gtk
+from pytkwrap.gtk3._libs import GObject
 from pytkwrap.gtk3.mixins import GTK3WidgetAttributes, GTK3WidgetProperties
 from tests.common.test_pytkwrap_mixin import TestPyTkWrapMixin
 
@@ -29,13 +29,6 @@ def pytest_configure(config):
         "markers",
         "filter_warning(string): filter stderr lines containing the specified string",
     )
-
-
-@pytest.fixture(scope="function")
-def image_file():
-    _parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    _image = os.path.join(_parent_dir, "data/pytkwrap.png")
-    return _image
 
 
 @pytest.fixture(scope="class")
