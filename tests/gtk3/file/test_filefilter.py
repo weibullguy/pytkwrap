@@ -12,7 +12,7 @@ import pytest
 
 # pytkwrap Package Imports
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, Gtk
+from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.file import GTK3FileFilter
 from tests.gtk3.conftest import BaseGTK3GObjectTests
 from tests.gtk3.constants import (
@@ -32,6 +32,9 @@ class TestGTK3FileFilter(BaseGTK3GObjectTests):
     expected_handler_id = EXPECTED_GOBJECT_HANDLER_IDS
     expected_methods = EXPECTED_GOBJECT_METHODS + EXPECTED_FILEFILTER_METHODS
 
+    def make_dut(self, name: str | None = None):
+        return self.widget_class(name=name)
+
     def custom_filter(self, _filter, _data):
         """Custom filter function."""
         _filename = Path(_data).name
@@ -39,6 +42,13 @@ class TestGTK3FileFilter(BaseGTK3GObjectTests):
         if _filename == "pytkwrap.txt":
             return True
         return False
+
+    @pytest.mark.unit
+    def test_init_with_name(self):
+        """Should create a GTK3FileFilter with the passed name."""
+        dut = self.make_dut(name="String Files")
+
+        assert dut.get_name() == "String Files"
 
     @pytest.mark.unit
     @pytest.mark.usefixtures("text_file")
@@ -101,3 +111,17 @@ class TestGTK3FileFilter(BaseGTK3GObjectTests):
         )
 
         assert dut.filter(_filter)
+
+    @pytest.mark.unit
+    def test_name_not_set(self):
+        """Name property should be None when a name is not passed."""
+        dut = self.make_dut()
+
+        assert dut.name is None
+
+    @pytest.mark.unit
+    def test_name(self):
+        """Name property should be the same as the passed name."""
+        dut = self.make_dut("String Filter")
+
+        assert dut.name == "String Filter"
