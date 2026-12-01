@@ -146,3 +146,21 @@ class _FileChooserNativeHost(Protocol):
     # Gtk3 API methods.  Some of these are inherited from Gtk.FileChooser.
     def set_accept_label(self, accept_label: str | None) -> None: ...
     def set_cancel_label(self, cancel_label: str | None) -> None: ...
+
+
+class _FileChooserWidgetHost(Protocol):
+    """Methods the mixin expects the concrete widget to provide."""
+
+    dic_handler_id: dict[str, int]
+    dic_properties: GTK3WidgetProperties
+
+    # pytkwrap-specific methods.
+    def do_set_properties(
+        self,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
+    ) -> None: ...
+
+    # Gtk3 API methods.
+    def set_property(self, property_name: str, value) -> None: ...

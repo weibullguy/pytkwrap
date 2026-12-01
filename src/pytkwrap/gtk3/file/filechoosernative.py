@@ -39,7 +39,7 @@ class GTK3FileChooserNativeMixin(GTK3FileChooserMixin, GTK3NativeDialogMixin):
         * file-activated
         * confirm-overwrite
 
-    GTK3FileChooserNative can also not user the methods that directly control user
+    GTK3FileChooserNative can also not use the methods that directly control user
     navigation:
 
         * set_current_folder()

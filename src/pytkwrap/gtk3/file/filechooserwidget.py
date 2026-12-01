@@ -1,25 +1,50 @@
 """The pytkwrap GTK3FileChooserWidget module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.FileChooserWidget.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING
 
 # pytkwrap Package Imports
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.container.box import GTK3BoxMixin
+from pytkwrap.gtk3.file.filechooser import GTK3FileChooserMixin
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _FileChooserWidgetHost
 
-class GTK3FileChooserWidgetMixin(GTK3BoxMixin):
+
+class GTK3FileChooserWidgetMixin(GTK3FileChooserMixin, GTK3BoxMixin):
     """Mixin class for GTK3FileChooserWidget.
+
+    Attributes
+    ----------
+    _GTK3_FILECHOOSERWIDGET_PROPERTIES : GTK3WidgetProperties
+        Properties specific to the GTK3FileChooserWidget.
+    _GTK3_FILECHOOSERWIDGET_SIGNALS : list[str]
+        Signals specific to the GTK3FileChooserWidget.
 
     Notes
     -----
-    GTK3FileChooserWidget passes a Gtk.Box and Gtk.ActionBar to its callback function
-    depending on the signal.
+    GTK3FileChooserWidget can not use the methods that directly control user navigation:
+
+        * set_current_folder()
+        * set_current_folder_file()
+        * set_current_folder_uri()
+        * set_file()
+        * set_filename()
+        * set_uri()
+        * select_all()
+        * unselect_all()
+        * unselect_filename()
     """
 
     _GTK3_FILECHOOSERWIDGET_PROPERTIES = GTK3WidgetProperties(
@@ -51,8 +76,10 @@ class GTK3FileChooserWidgetMixin(GTK3BoxMixin):
         self.dic_properties.update(self._GTK3_FILECHOOSERWIDGET_PROPERTIES)
 
     def do_set_properties(
-        self,
-        properties: Mapping[str, object] | list[list | tuple],
+        self: _FileChooserWidgetHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3FileChooserWidget-specific properties.
 
@@ -63,12 +90,12 @@ class GTK3FileChooserWidgetMixin(GTK3BoxMixin):
             tuples with the property values to set for the GTKFileChooserWidget.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
-        for _property in ["search_mode"]:
-            self.set_property(
-                _property.replace("_", "-"), self.dic_properties[_property]
-            )
+        self.set_property(
+            "search-mode",
+            self.dic_properties["search_mode"],
+        )
 
 
 class GTK3FileChooserWidget(Gtk.FileChooserWidget, GTK3FileChooserWidgetMixin):
