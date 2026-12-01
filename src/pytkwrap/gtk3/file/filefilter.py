@@ -1,7 +1,8 @@
 """The pytkwrap GTK3FileFilter module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.FileFilter.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
 # Standard Library Imports
@@ -13,12 +14,32 @@ from pytkwrap.gtk3.mixins import GTK3GObjectMixin
 
 
 class GTK3FileFilter(Gtk.FileFilter, GTK3GObjectMixin):
-    """Wrapper for version 3.0 Gtk.FileFilter."""
+    """Wrapper for version 3.0 Gtk.FileFilter.
 
-    def __init__(self) -> None:
-        """Initialize an instance of the GTK3FileFilter."""
+    Notes
+    -----
+    The following Gtk.FileFilter methods are not wrapped in a convenience layer, but
+    may be called directly:
+
+        * add_pixbuf_formats()
+        * set_name(name)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/FileFilter.html for
+    details on these methods.
+    """
+
+    def __init__(self, name: str | None = None) -> None:
+        """Initialize an instance of the GTK3FileFilter.
+
+        Parameters
+        ----------
+        name : str | None
+            The human-readable name of the filter.
+        """
         Gtk.FileFilter.__init__(self)
         GTK3GObjectMixin.__init__(self)
+
+        self.set_name(name)
 
     def do_set_filter(
         self,
@@ -59,4 +80,16 @@ class GTK3FileFilter(Gtk.FileFilter, GTK3GObjectMixin):
             for _pattern in patterns:
                 self.add_pattern(_pattern)
         elif func is not None:
-            self.add_custom(needed, func, *data)
+            self.add_custom(needed, func, *data)  # type: ignore[arg-type] # ty: ignore[invalid-argument-type]  # pylint: disable=line-too-long
+
+    @property
+    def name(self) -> str | None:
+        """The human-readable name of the GTK3FileFilter.
+
+        Returns
+        -------
+        str | None
+            The human-readable name of the GTK3FileFilter or None if the name is not
+            set.
+        """
+        return self.get_name()
