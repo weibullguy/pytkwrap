@@ -1,7 +1,8 @@
 """The pytkwrap GTK3RecentChooserDialog module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.RecentChooserDialog.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
 # pytkwrap Package Imports

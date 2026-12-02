@@ -1,7 +1,8 @@
 """The pytkwrap GTK3RecentFilter module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.RecentFilter.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
 # Standard Library Imports
@@ -13,7 +14,20 @@ from pytkwrap.gtk3.mixins import GTK3GObjectMixin
 
 
 class GTK3RecentFilter(Gtk.RecentFilter, GTK3GObjectMixin):
-    """Wrapper for version 3.0 Gtk.RecentFilter."""
+    """Wrapper for version 3.0 Gtk.RecentFilter.
+
+    Notes
+    -----
+    The following Gtk.RecentFilter methods are not wrapped in a convenience layer, but
+    may be called directly:
+
+        * add_pixbuf_formats()
+        * filter(filter_info)
+        * set_name(name)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/RecentFilter.html for
+    details on these methods.
+    """
 
     def __init__(self) -> None:
         """Initialize an instance of the GTK3RecentFilter."""
@@ -26,10 +40,11 @@ class GTK3RecentFilter(Gtk.RecentFilter, GTK3GObjectMixin):
         mime_types: list[str] | None = None,
         age: int | None = None,
         applications: str | None = None,
+        group: str | None = None,
         patterns: list[str] | None = None,
-        needed: Gtk.FileFilterFlags | None = None,
+        needed: Gtk.RecentFilterFlags | None = None,
         func: Callable | None = None,
-    ):
+    ) -> None:
         """Set the filter ruleset for this file filter.
 
         This method sets the filter for this file filter to use.  You can set a mime
@@ -52,10 +67,10 @@ class GTK3RecentFilter(Gtk.RecentFilter, GTK3GObjectMixin):
             The number of days since files were last modified to include in the filter.
         applications : list[str] | None
             A list of application names.
-        needed : Gtk.FileFilterFlags | None
+        needed : Gtk.RecentFilterFlags | None
             Bitfield of flags indicating the information needed by the custom filter.
             Defaults to None.
-        func : Gtk.FileFilterFunc | None
+        func : Gtk.RecentFilterFunc | None
             The callback function to use for filtering.  If the function returns
             True, the file(s) will be displayed.  Defaults to None.
         """
@@ -65,8 +80,10 @@ class GTK3RecentFilter(Gtk.RecentFilter, GTK3GObjectMixin):
         elif patterns is not None:
             for _pattern in patterns:
                 self.add_pattern(_pattern)
+        elif group is not None:
+            self.add_group(group)
         elif func is not None:
-            self.add_custom(needed, func, *data)
+            self.add_custom(needed, func, *data)  # type: ignore[arg-type] # ty: ignore[invalid-argument-type] # pylint: disable=line-too-long
 
         if age is not None:
             self.add_age(age)
@@ -74,3 +91,26 @@ class GTK3RecentFilter(Gtk.RecentFilter, GTK3GObjectMixin):
         if applications is not None:
             for _application in applications:
                 self.add_application(_application)
+
+    @property
+    def name(self) -> str | None:
+        """The name of this filter.
+
+        Returns
+        -------
+        str
+            The name of this filter.
+        """
+        return self.get_name()
+
+    @property
+    def needed(self) -> Gtk.RecentFilterFlags:
+        """The needed flags for this filter.
+
+        Returns
+        -------
+        Gtk.RecentFilterFlags
+            The bitfield of flags indicating the information needed by the custom
+            filter.
+        """
+        return self.get_needed()

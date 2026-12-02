@@ -1,5 +1,5 @@
 # Standard Library Imports
-from collections.abc import Callable
+from collections.abc import Callable as Callable
 
 # pytkwrap Package Imports
 from pytkwrap.gtk3._libs import Gtk as Gtk
@@ -13,7 +13,12 @@ class GTK3RecentFilter(Gtk.RecentFilter, GTK3GObjectMixin):
         mime_types: list[str] | None = None,
         age: int | None = None,
         applications: str | None = None,
+        group: str | None = None,
         patterns: list[str] | None = None,
-        needed: Gtk.FileFilterFlags | None = None,
+        needed: Gtk.RecentFilterFlags | None = None,
         func: Callable | None = None,
-    ): ...
+    ) -> None: ...
+    @property
+    def name(self) -> str | None: ...
+    @property
+    def needed(self) -> Gtk.RecentFilterFlags: ...
