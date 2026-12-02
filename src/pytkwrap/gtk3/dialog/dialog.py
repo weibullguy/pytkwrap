@@ -47,7 +47,7 @@ class GTK3DialogMixin(GTK3WindowMixin):
     """
 
     _GTK3_DIALOG_PROPERTIES = GTK3WidgetProperties(
-        use_header_bar=-1,
+        use_header_bar=False,
     )
     _GTK3_DIALOG_SIGNALS = [
         "close",
@@ -66,7 +66,7 @@ class GTK3DialogMixin(GTK3WindowMixin):
 
     @property
     def content_area(self: _DialogHost) -> Gtk.Box:
-        """Get the content area of the GTK3Dialog.
+        """The content area of the GTK3Dialog.
 
         Returns
         -------
@@ -77,7 +77,7 @@ class GTK3DialogMixin(GTK3WindowMixin):
 
     @property
     def header_bar(self: _DialogHost) -> Gtk.HeaderBar:
-        """Get the header bar for the GTK3Dialog.
+        """The header bar for the GTK3Dialog.
 
         Returns
         -------

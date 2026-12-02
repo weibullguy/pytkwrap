@@ -5,6 +5,8 @@ Shared convenience layer for working with Gtk.RecentChooser implementors.
 .. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any
@@ -118,13 +120,13 @@ class GTK3RecentChooserMixin:
         return self.get_current_item()
 
     @property
-    def current_uri(self: _RecentChooserHost) -> str:
+    def current_uri(self: _RecentChooserHost) -> str | None:
         """The currently selected URI.
 
         Returns
         -------
-        str
-            The currently selected URI.
+        str | None
+            The currently selected URI or None if no item is selected.
         """
         return self.get_current_uri()
 
