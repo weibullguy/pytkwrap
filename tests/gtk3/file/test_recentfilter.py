@@ -12,7 +12,7 @@ import pytest
 
 # pytkwrap Package Imports
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, Gtk
+from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.file import GTK3RecentFilter
 from tests.gtk3.conftest import BaseGTK3GObjectTests
 from tests.gtk3.constants import (
@@ -42,8 +42,7 @@ class TestGTK3RecentFilter(BaseGTK3GObjectTests):
         return False
 
     @pytest.mark.unit
-    @pytest.mark.usefixtures("text_file")
-    def test_do_set_mime_type_filter(self, text_file):
+    def test_do_set_mime_type_filter(self):
         """Should set the filter of the GTK3FileFilter using a mime type."""
         _filter = Gtk.RecentFilterInfo()
         _filter.contains = Gtk.RecentFilterFlags.MIME_TYPE
@@ -66,6 +65,19 @@ class TestGTK3RecentFilter(BaseGTK3GObjectTests):
         dut.do_set_filter(patterns=["*.txt"])
 
         assert dut.filter(_filter)
+
+    @pytest.mark.unit
+    def test_do_set_group_filter(self):
+        """Should set the filter of the GTK3FileFilter using a group."""
+        # Gtk.RecentFilterInfo.groups is a gchar** field which PyGObject cannot
+        # write, so verify via the needed flags instead of calling filter().
+        dut = self.make_dut()
+
+        assert dut.get_needed() == 0
+
+        dut.do_set_filter(group="MyGroup")
+
+        assert dut.get_needed() == Gtk.RecentFilterFlags.GROUP
 
     @pytest.mark.unit
     @pytest.mark.usefixtures("text_file")
@@ -133,3 +145,19 @@ class TestGTK3RecentFilter(BaseGTK3GObjectTests):
         )
 
         assert dut.get_needed() == Gtk.RecentFilterFlags.APPLICATION
+
+    @pytest.mark.unit
+    def test_name(self):
+        """Should return the name of the filter."""
+        dut = self.make_dut()
+        dut.set_name("MyFilter")
+
+        assert dut.name == "MyFilter"
+
+    @pytest.mark.unit
+    def test_needed(self):
+        """Should return the needed flags of the filter."""
+        dut = self.make_dut()
+        dut.add_mime_type("text/plain")
+
+        assert dut.needed == Gtk.RecentFilterFlags.MIME_TYPE
