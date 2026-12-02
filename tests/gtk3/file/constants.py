@@ -133,6 +133,57 @@ EXPECTED_FILEFILTER_METHODS = [
     "to_gvariant",
 ]
 
+EXPECTED_RECENTCHOOSER_HANDLER_IDS = {
+    "item-activated": -1,
+    "selection-changed": -1,
+}
+EXPECTED_RECENTCHOOSER_METHODS = [
+    "add_filter",
+    "get_current_item",
+    "get_current_uri",
+    "get_filter",
+    "get_items",
+    "get_limit",
+    "get_local_only",
+    "get_select_multiple",
+    "get_show_icons",
+    "get_show_not_found",
+    "get_show_private",
+    "get_show_tips",
+    "get_sort_type",
+    "get_uris",
+    "list_filters",
+    "remove_filter",
+    "select_all",
+    "select_uri",
+    "set_current_uri",
+    "set_filter",
+    "set_limit",
+    "set_local_only",
+    "set_select_multiple",
+    "set_show_icons",
+    "set_show_not_found",
+    "set_show_private",
+    "set_show_tips",
+    "set_sort_func",
+    "set_sort_type",
+    "unselect_all",
+    "unselect_uri",
+]
+
+EXPECTED_RECENTCHOOSER_PROPERTIES = {
+    "filter": None,
+    "limit": 50,
+    "local_only": True,
+    "recent_manager": None,
+    "select_multiple": False,
+    "show_icons": True,
+    "show_not_found": True,
+    "show_private": False,
+    "show_tips": False,
+    "sort_type": 0,
+}
+
 EXPECTED_RECENTFILTER_METHODS = [
     "add_age",
     "add_application",
