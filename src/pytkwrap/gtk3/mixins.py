@@ -156,7 +156,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     family_set: bool
     file: str | None
     fill_level: float
-    filter: Gtk.FileFilter | None
+    filter: Gtk.FileFilter | Gtk.RecentFilter | None
     fit_model: bool
     fixed_height_mode: bool
     fixed_width: int
@@ -257,6 +257,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     level_indentation: int
     license: str | None
     license_type: Gtk.License
+    limit: int
     lines: int
     local_only: bool
     location: Gio.File | None
@@ -355,6 +356,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     pulse_step: float
     radio: bool
     receives_default: bool
+    recent_manager: Gtk.RecentManager | None
     rect_anchor_dx: int
     rect_anchor_dy: int
     relative_to: Gtk.Widget | None
@@ -420,9 +422,12 @@ class GTK3WidgetProperties(TypedDict, total=False):
     show_fill_level: bool
     show_heading: bool
     show_hidden: bool
+    show_icons: bool
     show_menubar: bool
+    show_not_found: bool
     show_numbers: bool
     show_other_locations: bool
+    show_private: bool
     show_progress: bool
     show_recent: bool
     show_size: bool
@@ -430,6 +435,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     show_style: bool
     show_tabs: bool
     show_text: bool
+    show_tips: bool
     show_trash: bool
     show_week_numbers: bool
     sides: Gtk.JunctionSides | None
@@ -446,6 +452,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     sort_column_id: int
     sort_indicator: bool
     sort_order: Gtk.SortType | None
+    sort_type: Gtk.RecentSortType
     spacing: int
     stack: Gtk.Stack | None
     startup_id: str | None

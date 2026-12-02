@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 
 
 class GTK3FileChooserMixin:
-    """Mixin class for GTK3FileChooserButton.
+    """Mixin class for implementations of the Gtk.FileChooser.
 
     Attributes
     ----------
@@ -99,18 +99,17 @@ class GTK3FileChooserMixin:
             Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
         ),
     ) -> None:
-        """Set the values of the GTK3FileChooserButton-specific properties.
+        """Set the values of the GTK3FileChooser-specific properties.
 
         Parameters
         ----------
         properties : GTK3WidgetProperties | dict | list[list | tuple]
             The typed dict (preferred), non-typed dict, list of lists, or list of
-            tuples with the property values to set for the GTK3FileChooserButton.
+            tuples with the property values to set for the GTK3FileChooser.
         """
         # Update the property dictionary.
         super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
-        # These are Gtk.FileChooser methods inherited by the GTK3FileChooserButton.
         self.set_create_folders(self.dic_properties["create_folders"])
         self.set_do_overwrite_confirmation(
             self.dic_properties["do_overwrite_confirmation"]
@@ -138,7 +137,7 @@ class GTK3FileChooserMixin:
         as_file: bool = False,
         as_uri: bool = False,
     ) -> Gio.File | str | None:
-        """Return the current folder of the GTK3FileChooserButton.
+        """Return the current folder of the GTK3FileChooser.
 
         Parameters
         ----------
