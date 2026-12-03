@@ -303,6 +303,11 @@ markers = [
     "requirement: marks the test the verification for requirement X.",
     "issue: marks the test as the regression test for issue X.",
 ]
+filterwarnings = [
+    # PyGObject uses asyncio event loop policy APIs deprecated in Python 3.14.
+    # Remove once fixed upstream.
+    "ignore::DeprecationWarning:gi.events",
+]
 
 [tool.rstcheck]
 report = "warning"

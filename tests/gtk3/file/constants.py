@@ -209,3 +209,4 @@ EXPECTED_RECENTMANAGER_METHODS = [
     "purge_items",
     "remove_item",
 ]
+EXPECTED_RECENTMANAGER_PROPERTIES = {"filename": None}

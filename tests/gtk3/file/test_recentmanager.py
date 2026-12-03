@@ -9,7 +9,7 @@ import pytest
 
 # pytkwrap Package Imports
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, GLib, Gtk
+from pytkwrap.gtk3._libs import GLib, Gtk
 from pytkwrap.gtk3.file import GTK3RecentManager
 from tests.gtk3.conftest import BaseGTK3GObjectTests
 from tests.gtk3.constants import (
@@ -20,6 +20,7 @@ from tests.gtk3.constants import (
 from tests.gtk3.file.constants import (
     EXPECTED_RECENTMANAGER_HANDLER_IDS,
     EXPECTED_RECENTMANAGER_METHODS,
+    EXPECTED_RECENTMANAGER_PROPERTIES,
 )
 
 
@@ -33,6 +34,19 @@ class TestGTK3RecentManager(BaseGTK3GObjectTests):
         EXPECTED_GOBJECT_HANDLER_IDS | EXPECTED_RECENTMANAGER_HANDLER_IDS
     )
     expected_methods = EXPECTED_GOBJECT_METHODS + EXPECTED_RECENTMANAGER_METHODS
+    expected_properties = EXPECTED_RECENTMANAGER_PROPERTIES
+
+    def make_dut(self, filename=None) -> GTK3RecentManager:
+        """Make a default instance of the GTK3RecentManager class."""
+        return self.widget_class(filename=filename)
+
+    @pytest.mark.unit
+    def test_init_with_filename(self):
+        """Should initialize the recent manager with a filename."""
+        _filename = "/tmp/test_recent_manager.txt"
+        dut = self.make_dut(filename=_filename)
+
+        assert dut.dic_properties["filename"] == _filename
 
     @pytest.mark.unit
     @pytest.mark.usefixtures("text_file")
