@@ -8,7 +8,7 @@
 import gettext
 from collections.abc import Mapping, Sequence
 from datetime import date
-from typing import Generic, TypedDict, TypeVar
+from typing import Any, Generic, TypedDict, TypeVar
 
 # Third Party Imports
 from matplotlib.axes import Axes  # type: ignore[import-not-found]
@@ -87,9 +87,7 @@ class PyTkWrapMixin(Generic[A]):
             "wrong_type": "{}: Wrong type for value '{}': {}.",
         }
         self.dic_handler_id: dict[str, int] = {}
-        self.dic_properties: (
-            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
-        ) = {}
+        self.dic_properties: dict[str, Any] = {}
 
     def do_get_attribute(
         self,

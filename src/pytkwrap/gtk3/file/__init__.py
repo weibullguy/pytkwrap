@@ -15,6 +15,7 @@ from ._protocols import (
     _FileChooserNativeHost,
     _FileChooserWidgetHost,
     _RecentChooserHost,
+    _RecentManagerHost,
 )
 from .filechooser import GTK3FileChooserMixin
 from .filechooserbutton import GTK3FileChooserButton
@@ -41,4 +42,5 @@ __all__ = (
     "_FileChooserNativeHost",
     "_FileChooserWidgetHost",
     "_RecentChooserHost",
+    "_RecentManagerHost",
 )

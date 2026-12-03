@@ -2,7 +2,7 @@
 import gettext
 from collections.abc import Mapping, Sequence
 from datetime import date
-from typing import Generic, TypedDict, TypeVar
+from typing import Any, Generic, TypedDict, TypeVar
 
 # Third Party Imports
 from _typeshed import Incomplete
@@ -41,9 +41,7 @@ class PyTkWrapMixin(Generic[A]):
     dic_attributes: Incomplete
     dic_error_message: dict[str, str]
     dic_handler_id: dict[str, int]
-    dic_properties: (
-        Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
-    )
+    dic_properties: dict[str, Any]
     def __init__(self) -> None: ...
     def do_get_attribute(
         self, attribute: str

@@ -155,6 +155,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     family: str | None
     family_set: bool
     file: str | None
+    filename: str | None
     fill_level: float
     filter: Gtk.FileFilter | Gtk.RecentFilter | None
     fit_model: bool
