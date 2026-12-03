@@ -157,8 +157,10 @@ class GTK3WidgetProperties(TypedDict, total=False):
     focus_on_click: bool
     focus_on_map: bool
     focus_visible: bool
-    font: str | None
+    font: str
     font_desc: Pango.FontDescription | None
+    font_features: str
+    font_map: Pango.FontMap | None
     font_name: str
     foreground: str | None
     foreground_rgba: Gdk.RGBA | None
@@ -243,11 +245,12 @@ class GTK3WidgetProperties(TypedDict, total=False):
     label_widget: Gtk.Widget | None
     label_xalign: float
     label_yalign: float
-    language: str | None
+    language: str
     language_set: bool
     layout_style: Gtk.ButtonBoxStyle
     left_gravity: bool
     left_margin: int
+    level: Gtk.FontChooserLevel
     level_indentation: int
     license: str | None
     license_type: Gtk.License
@@ -330,6 +333,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     popup_single_match: bool
     position: Gtk.PositionType | int
     position_set: bool
+    preview_text: str
     preview_widget: Gtk.Widget | None
     preview_widget_active: bool
     primary_icon_activatable: bool
@@ -421,6 +425,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     show_not_found: bool
     show_numbers: bool
     show_other_locations: bool
+    show_preview_entry: bool
     show_private: bool
     show_progress: bool
     show_recent: bool
