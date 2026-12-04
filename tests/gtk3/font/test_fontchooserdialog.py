@@ -9,7 +9,7 @@ import pytest
 
 # pytkwrap Package Imports
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, GdkPixbuf, Gtk
+from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.font import GTK3FontChooserDialog
 from tests.gtk3.conftest import BaseGTK3GObjectTests
 from tests.gtk3.constants import (
@@ -32,7 +32,12 @@ from tests.gtk3.dialog.constants import (
     EXPECTED_DIALOG_METHODS,
     EXPECTED_DIALOG_PROPERTIES,
 )
-from tests.gtk3.font.constants import EXPECTED_FONTCHOOSERDIALOG_PROPERTIES
+from tests.gtk3.font.constants import (
+    EXPECTED_FONTCHOOSER_HANDLER_IDS,
+    EXPECTED_FONTCHOOSER_METHODS,
+    EXPECTED_FONTCHOOSER_PROPERTIES,
+    EXPECTED_FONTCHOOSERDIALOG_PROPERTIES,
+)
 from tests.gtk3.window.constants import (
     EXPECTED_WINDOW_HANDLER_IDS,
     EXPECTED_WINDOW_METHODS,
@@ -53,6 +58,7 @@ class TestGTK3FontChooserDialog(BaseGTK3GObjectTests):
         | EXPECTED_CONTAINER_HANDLER_IDS
         | EXPECTED_WINDOW_HANDLER_IDS
         | EXPECTED_DIALOG_HANDLER_IDS
+        | EXPECTED_FONTCHOOSER_HANDLER_IDS
     )
     expected_methods = (
         EXPECTED_GOBJECT_METHODS
@@ -61,6 +67,7 @@ class TestGTK3FontChooserDialog(BaseGTK3GObjectTests):
         + EXPECTED_BIN_METHODS
         + EXPECTED_WINDOW_METHODS
         + EXPECTED_DIALOG_METHODS
+        + EXPECTED_FONTCHOOSER_METHODS
     )
     expected_properties = (
         EXPECTED_WIDGET_PROPERTIES
@@ -68,6 +75,7 @@ class TestGTK3FontChooserDialog(BaseGTK3GObjectTests):
         | EXPECTED_WINDOW_PROPERTIES
         | EXPECTED_DIALOG_PROPERTIES
         | EXPECTED_FONTCHOOSERDIALOG_PROPERTIES
+        | EXPECTED_FONTCHOOSER_PROPERTIES
     )
 
     def make_dut(self, title="Choose a Font", transient_for=None):
