@@ -1,7 +1,8 @@
 """The pytkwrap GTK3FontChooserDialog module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Shared convenience layer for working with Gtk.FontChooserDialog.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
 # pytkwrap Package Imports
