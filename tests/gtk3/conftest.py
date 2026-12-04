@@ -215,6 +215,7 @@ class BaseGTK3GObjectTests(TestPyTkWrapMixin):
 
     @pytest.mark.unit
     @pytest.mark.requirement("PTW-COM-W-002")
+    @pytest.mark.filterwarnings("ignore:Gtk.Window.set_opacity is deprecated")
     def test_toolkit_methods_available(self):
         """Verifies all GTK3 methods are available via pytkwrap."""
         dut = self.make_dut()
