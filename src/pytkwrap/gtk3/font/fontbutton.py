@@ -1,37 +1,50 @@
 """The pytkwrap GTK3FontButton module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.FontButton.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
+from typing import TYPE_CHECKING
 
 # pytkwrap Package Imports
 from pytkwrap.common.mixins import PyTkWrapAttributes
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.button.button import GTK3ButtonMixin
+from pytkwrap.gtk3.font.fontchooser import GTK3FontChooserMixin
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _FontButtonHost
 
-class GTK3FontButtonMixin(GTK3ButtonMixin):
+
+class GTK3FontButtonMixin(GTK3FontChooserMixin, GTK3ButtonMixin):
     """Mixin class for GTK3FontButton.
 
-    Notes
-    -----
-    GTK3FontButton passes a Gtk.Box to its callback function.
+    Attributes
+    ----------
+    _GTK3_FONT_BUTTON_ATTRIBUTES : PyTkWrapAttributes
+        Attributes specific to the GTK3FontButton.
+    _GTK3_FONT_BUTTON_PROPERTIES : GTK3WidgetProperties
+        Properties specific to the GTK3FontButton.
+    _GTK3_FONT_BUTTON_SIGNALS : list[str]
+        Signals specific to the GTK3FontButton.
     """
 
     # Define private class attributes.
     _DEFAULT_HEIGHT = 30
     _DEFAULT_WIDTH = 60
     _GTK3_FONT_BUTTON_ATTRIBUTES: PyTkWrapAttributes = PyTkWrapAttributes(
-        default_value="Sans 12",
+        default_value="Sans 10",
         edit_signal="font-set",
     )
     _GTK3_FONT_BUTTON_PROPERTIES = GTK3WidgetProperties(
-        font_name="Sans 12",
         show_size=True,
         show_style=True,
         title="Pick a Font",
@@ -54,15 +67,12 @@ class GTK3FontButtonMixin(GTK3ButtonMixin):
         self.dic_properties.update(self._GTK3_FONT_BUTTON_PROPERTIES)
 
     def do_set_properties(
-        self,
-        properties: Mapping[str, object] | list[list | tuple],
+        self: _FontButtonHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3FontButton-specific properties.
-
-        Note
-        ----
-        We call the Gtk.FontChooser.set_font() method which is inherited by
-        Gtk.FontButton.
 
         Parameters
         ----------
@@ -71,16 +81,17 @@ class GTK3FontButtonMixin(GTK3ButtonMixin):
             tuples with the property values to set for the GTK3FontButton.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
-        self.set_font(self.dic_properties["font_name"])
         self.set_show_size(self.dic_properties["show_size"])
         self.set_show_style(self.dic_properties["show_style"])
         self.set_title(self.dic_properties["title"])
         self.set_use_font(self.dic_properties["use_font"])
         self.set_use_size(self.dic_properties["use_size"])
 
-    def do_get_value(self) -> bool | date | float | int | object | str | None:
+    def do_get_value(
+        self: _FontButtonHost,
+    ) -> bool | date | float | int | object | str | None:
         """Return the current value of the GTK3FontButton.
 
         Note
@@ -96,7 +107,7 @@ class GTK3FontButtonMixin(GTK3ButtonMixin):
         return self.get_font()
 
     def do_set_value(
-        self,
+        self: _FontButtonHost,
         value: bool | date | float | int | object | str | tuple | None,
     ) -> None:
         """Set the current value of the GTK3FontButton.
@@ -112,24 +123,24 @@ class GTK3FontButtonMixin(GTK3ButtonMixin):
             The name of the font to set the GTK3FontButton active value.
         """
         if isinstance(value, (bool, date, float, int, tuple)):
-            super().do_set_value(value)
-        self.dic_properties["font_name"] = value
+            super().do_set_value(value)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
+        self.dic_properties["font"] = str(value)
         self.set_font(str(value))
 
 
 class GTK3FontButton(Gtk.FontButton, GTK3FontButtonMixin):
     """Wrapper for version 3.0 Gtk.FontButton."""
 
-    def __init__(self, font_name: str = "Sans 12") -> None:
+    def __init__(self, font: str = "Sans 10") -> None:
         """Initialize an instance of the GTK3FontButton.
 
         Parameters
         ----------
-        font_name : str
+        font : str
             The name of the font to display in the font chooser dialog.  The default
-            is Sans 12.
+            is Sans 10.
         """
-        Gtk.FontButton.__init__(self, font_name=font_name)
+        Gtk.FontButton.__init__(self, font=font)
         GTK3FontButtonMixin.__init__(self)
 
-        self.do_set_value(font_name)
+        self.dic_properties["font"] = font

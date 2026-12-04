@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from ._protocols import _FontChooserHost
 
 
-class GTK3FileChooserMixin:
+class GTK3FontChooserMixin:
     """Mixin class for implementations of the Gtk.FileChooser.
 
     Attributes

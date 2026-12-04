@@ -9,14 +9,17 @@ and never through this __init__.py to avoid circular imports.
 """
 
 # pytkwrap Local Imports
-from ._protocols import _FontChooserHost
+from ._protocols import _FontButtonHost, _FontChooserHost
 from .fontbutton import GTK3FontButton
+from .fontchooser import GTK3FontChooserMixin
 from .fontchooserdialog import GTK3FontChooserDialog
 from .fontchooserwidget import GTK3FontChooserWidget
 
 __all__ = [
     "GTK3FontButton",
     "GTK3FontChooserDialog",
+    "GTK3FontChooserMixin",
     "GTK3FontChooserWidget",
+    "_FontButtonHost",
     "_FontChooserHost",
 ]

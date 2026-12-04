@@ -13,7 +13,7 @@ from pytkwrap.gtk3.mixins import GTK3WidgetProperties as GTK3WidgetProperties
 # pytkwrap Local Imports
 from ._protocols import _FontChooserHost as _FontChooserHost
 
-class GTK3FileChooserMixin:
+class GTK3FontChooserMixin:
     _GTK3_FONTCHOOSER_PROPERTIES: Incomplete
     _GTK3_FONTCHOOSER_SIGNALS: Incomplete
     dic_handler_id: dict[str, int]

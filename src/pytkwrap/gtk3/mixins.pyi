@@ -1,5 +1,6 @@
 # Standard Library Imports
 # Standard Library Imports
+# Standard Library Imports
 from datetime import date
 from types import EllipsisType, FunctionType
 from typing import TypedDict
@@ -161,7 +162,6 @@ class GTK3WidgetProperties(TypedDict, total=False):
     font_desc: Pango.FontDescription | None
     font_features: str
     font_map: Pango.FontMap | None
-    font_name: str
     foreground: str | None
     foreground_rgba: Gdk.RGBA | None
     foreground_set: bool
@@ -479,7 +479,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     text_length: int
     text_xalign: float
     text_yalign: float
-    title: str | None
+    title: str
     title_size_group: Gtk.SizeGroup | None
     tool_group: Gtk.RadioToolButton | None
     toolbar_style: Gtk.ToolbarStyle
