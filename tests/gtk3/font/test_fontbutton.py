@@ -12,7 +12,7 @@ from pubsub import pub
 from pytkwrap.exceptions import WrongTypeError
 
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, Gtk
+from pytkwrap.gtk3._libs import Pango
 from pytkwrap.gtk3.font import GTK3FontButton
 from pytkwrap.gtk3.mixins import GTK3WidgetAttributes, GTK3WidgetProperties
 from tests.gtk3.button.constants import (
@@ -41,6 +41,9 @@ from tests.gtk3.font.constants import (
     EXPECTED_FONTBUTTON_HANDLER_IDS,
     EXPECTED_FONTBUTTON_METHODS,
     EXPECTED_FONTBUTTON_PROPERTIES,
+    EXPECTED_FONTCHOOSER_HANDLER_IDS,
+    EXPECTED_FONTCHOOSER_METHODS,
+    EXPECTED_FONTCHOOSER_PROPERTIES,
 )
 
 
@@ -65,6 +68,7 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
         | EXPECTED_WIDGET_HANDLER_IDS
         | EXPECTED_CONTAINER_HANDLER_IDS
         | EXPECTED_BUTTON_HANDLER_IDS
+        | EXPECTED_FONTCHOOSER_HANDLER_IDS
         | EXPECTED_FONTBUTTON_HANDLER_IDS
     )
     expected_methods = (
@@ -73,12 +77,14 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
         + EXPECTED_CONTAINER_METHODS
         + EXPECTED_BIN_METHODS
         + EXPECTED_BUTTON_METHODS
+        + EXPECTED_FONTCHOOSER_METHODS
         + EXPECTED_FONTBUTTON_METHODS
     )
     expected_properties = (
         EXPECTED_WIDGET_PROPERTIES
         | EXPECTED_CONTAINER_PROPERTIES
         | EXPECTED_BUTTON_PROPERTIES
+        | EXPECTED_FONTCHOOSER_PROPERTIES
         | EXPECTED_FONTBUTTON_PROPERTIES
     )
     expected_set_value = [
@@ -92,17 +98,17 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
         ("Sans", "16"),
     ]
 
-    def make_dut(self, font_name="Sans 12"):
-        return self.widget_class(font_name=font_name)
+    def make_dut(self, font="Sans 10"):
+        return self.widget_class(font=font)
 
     @pytest.mark.unit
     def test_init_with_font(self):
         """Should create a GTK3FontButton with the passed font."""
-        dut = self.make_dut(font_name="Sans 16")
+        dut = self.make_dut(font="Sans 16")
 
         assert dut.get_font() == "Sans 16"
-        assert dut.get_property("font_name") == "Sans 16"
-        assert dut.do_get_property("font_name") == "Sans 16"
+        assert dut.get_property("font") == "Sans 16"
+        assert dut.do_get_property("font") == "Sans 16"
 
     @pytest.mark.unit
     def test_do_set_attributes_default(self):
@@ -111,7 +117,7 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
         dut = self.make_dut()
         dut.do_set_attributes(GTK3WidgetAttributes())
 
-        assert dut.do_get_attribute("default_value") == "Sans 12"
+        assert dut.do_get_attribute("default_value") == "Sans 10"
         assert dut.do_get_attribute("edit_signal") == "font-set"
 
     @pytest.mark.unit
@@ -135,7 +141,7 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
         dut = self.make_dut()
         dut.do_set_properties(GTK3WidgetProperties())
 
-        assert dut.do_get_property("font_name") == "Sans 12"
+        assert dut.do_get_property("font") == "Sans 10"
         assert dut.do_get_property("show_size")
         assert dut.do_get_property("show_style")
         assert dut.do_get_property("title") == "Pick a Font"
@@ -148,7 +154,7 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
         dut = self.make_dut()
         dut.do_set_properties(
             GTK3WidgetProperties(
-                font_name="Sans 10",
+                font="Sans 16",
                 show_size=False,
                 show_style=False,
                 title="Choose a Font",
@@ -157,8 +163,8 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
             )
         )
 
-        assert dut.get_property("font_name") == "Sans 10"
-        assert dut.get_font() == "Sans 10"
+        assert dut.get_property("font") == "Sans 16"
+        assert dut.get_font() == "Sans 16"
         assert not dut.get_property("show_size")
         assert not dut.get_show_size()
         assert not dut.get_property("show_style")
@@ -176,7 +182,7 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
         dut = self.make_dut()
         dut.do_set_value("Arial 12")
 
-        assert dut.do_get_property("font_name") == "Arial 12"
+        assert dut.do_get_property("font") == "Arial 12"
         assert dut.get_font() == "Arial 12"
 
     @pytest.mark.unit
@@ -197,7 +203,7 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
 
         pub.sendMessage("rootTopic", package={1: "Serif 15"})
 
-        assert dut.do_get_property("font_name") == "Serif 15"
+        assert dut.do_get_property("font") == "Serif 15"
 
     @pytest.mark.unit
     def test_on_changed(self):
@@ -210,3 +216,40 @@ class TestGTK3FontButton(BaseGTK3DataWidgetTests):
         pub.subscribe(self.mock_handler, dut.dic_attributes["send_topic"])
 
         dut.emit("font-set")
+
+    @pytest.mark.unit
+    def test_font_face(self):
+        """Should return the current font face."""
+        dut = self.make_dut()
+
+        assert isinstance(dut.font_face, Pango.FontFace)
+        assert dut.font_face.get_face_name() == "Regular"
+        assert isinstance(dut.font_face.get_family(), Pango.FontFamily)
+        assert isinstance(dut.font_face.get_family().get_face(), Pango.FontFace)
+        assert dut.font_face.get_family().get_face().get_face_name() == "Regular"
+        assert dut.font_face.get_family().get_name() == "Sans"
+
+    @pytest.mark.unit
+    def test_font_family(self):
+        """Should return the current font family."""
+        dut = self.make_dut()
+
+        assert isinstance(dut.font_family, Pango.FontFamily)
+        assert dut.font_family.get_name() == "Sans"
+        assert isinstance(dut.font_family.get_face(), Pango.FontFace)
+        assert dut.font_family.get_face().get_face_name() == "Regular"
+        assert dut.font_family.get_name() == "Sans"
+
+    @pytest.mark.unit
+    def test_font_features(self):
+        """Should return the current font features."""
+        dut = self.make_dut()
+
+        assert dut.font_features is None
+
+    @pytest.mark.unit
+    def test_font_size(self):
+        """Should return the current font size."""
+        dut = self.make_dut()
+
+        assert dut.font_size == 10
