@@ -1,6 +1,7 @@
 # Standard Library Imports
 # Standard Library Imports
 # Standard Library Imports
+# Standard Library Imports
 from datetime import date
 from types import EllipsisType, FunctionType
 from typing import TypedDict
@@ -387,6 +388,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     search_column: int
     search_mode: bool
     search_mode_enabled: bool
+    search_path: list[str] | None
     secondary_icon_activatable: bool
     secondary_icon_gicon: Gio.Icon | None
     secondary_icon_name: str | None
@@ -479,6 +481,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     text_length: int
     text_xalign: float
     text_yalign: float
+    theme: str | None
     title: str
     title_size_group: Gtk.SizeGroup | None
     tool_group: Gtk.RadioToolButton | None

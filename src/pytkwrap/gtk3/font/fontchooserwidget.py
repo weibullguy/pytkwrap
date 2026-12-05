@@ -1,6 +1,6 @@
 """The pytkwrap GTK3FontChooserWidget module.
 
-Shared convenience layer for working with Gtk.FontChooserWidget.
+Convenience wrapper for working with Gtk.FontChooserWidget.
 
 .. moduleauthor:: Doyle "weibullguy" Rowland
 """
