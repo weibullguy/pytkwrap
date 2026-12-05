@@ -12,7 +12,7 @@ except ImportError:
     print("Failed to import package gi; exiting.")
     sys.exit(1)
 # Third Party Imports
-from gi.repository import Gdk, Gtk
+from gi.repository import Gtk
 
 EXPECTED_ICONTHEME_HANDLER_IDS = {"changed": -1}
 EXPECTED_ICONTHEME_METHODS = [
@@ -39,6 +39,7 @@ EXPECTED_ICONTHEME_METHODS = [
     "set_screen",
     "set_search_path",
 ]
+EXPECTED_ICONTHEME_PROPERTIES = {"screen": None, "search_path": None, "theme": None}
 
 EXPECTED_ICONVIEW_HANDLER_IDS = {
     "activate-cursor-item": -1,

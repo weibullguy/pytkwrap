@@ -41,14 +41,14 @@ def data_folder():
 @pytest.fixture(scope="function")
 def image_file():
     _parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    _image = os.path.join(_parent_dir, "data/pytkwrap.png")
+    _image = os.path.join(_parent_dir, "tests/data/pytkwrap.png")
     return _image
 
 
 @pytest.fixture(scope="function")
 def text_file():
     _parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    _text = os.path.join(_parent_dir, "data/pytkwrap.txt")
+    _text = os.path.join(_parent_dir, "tests/data/pytkwrap.txt")
     return _text
 
 

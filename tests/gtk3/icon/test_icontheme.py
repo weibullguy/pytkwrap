@@ -23,6 +23,7 @@ from tests.gtk3.constants import (
 from tests.gtk3.icon.constants import (
     EXPECTED_ICONTHEME_HANDLER_IDS,
     EXPECTED_ICONTHEME_METHODS,
+    EXPECTED_ICONTHEME_PROPERTIES,
 )
 
 
@@ -34,6 +35,24 @@ class TestGTK3IconTheme(BaseGTK3GObjectTests):
     expected_attributes = EXPECTED_GOBJECT_ATTRIBUTES
     expected_handler_id = EXPECTED_GOBJECT_HANDLER_IDS | EXPECTED_ICONTHEME_HANDLER_IDS
     expected_methods = EXPECTED_GOBJECT_METHODS + EXPECTED_ICONTHEME_METHODS
+    expected_properties = EXPECTED_ICONTHEME_PROPERTIES
+
+    @pytest.mark.unit
+    def test_do_set_properties(self):
+        """Should set the values of the GTK3IconTheme-specific properties."""
+        dut = self.make_dut()
+
+        dut.do_set_properties(
+            {
+                "theme": "Adwaita",
+                "screen": Gdk.Screen.get_default(),
+                "search_path": ["/usr/share/icons"],
+            }
+        )
+
+        assert dut.dic_properties["theme"] == "Adwaita"
+        assert dut.dic_properties["screen"] == Gdk.Screen.get_default()
+        assert dut.dic_properties["search_path"] == ["/usr/share/icons"]
 
     @pytest.mark.unit
     @pytest.mark.usefixtures("image_file")
@@ -122,3 +141,33 @@ class TestGTK3IconTheme(BaseGTK3GObjectTests):
         assert _icon_info["base_size"] == 12
         assert _icon_info["filename"] == image_file
         assert not _icon_info["symbolic"]
+
+    @pytest.mark.unit
+    def test_contexts(self):
+        """Should return a list of the contexts for the icon theme."""
+        dut = self.make_dut()
+
+        assert isinstance(dut.contexts, list)
+        assert all(isinstance(context, str) for context in dut.contexts)
+        assert "Actions" in dut.contexts
+        assert "Animations" in dut.contexts
+        assert "Applications" in dut.contexts
+        assert "Categories" in dut.contexts
+        assert "Devices" in dut.contexts
+        assert "Emblems" in dut.contexts
+        assert "Emotes" in dut.contexts
+        assert "Legacy" in dut.contexts
+        assert "MimeTypes" in dut.contexts
+        assert "Places" in dut.contexts
+        assert "Status" in dut.contexts
+        assert "Stock" in dut.contexts
+        assert "UI" in dut.contexts
+
+    @pytest.mark.unit
+    def test_example_icon_name(self):
+        """Should return the name of an example icon or None."""
+        dut = self.make_dut()
+
+        assert isinstance(dut.example_icon_name, str) or dut.example_icon_name is None
+        if dut.example_icon_name is not None:
+            assert dut.example_icon_name == "folder"
