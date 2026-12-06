@@ -119,6 +119,7 @@ EXPECTED_ICONVIEW_PROPERTIES = {
     "item_orientation": Gtk.Orientation.VERTICAL,
     "item_padding": 6,
     "item_width": -1,
+    "margin": 0,
     "markup_column": -1,
     "model": None,
     "pixbuf_column": -1,

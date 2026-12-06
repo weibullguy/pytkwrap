@@ -8,10 +8,12 @@
 import pytest
 
 # pytkwrap Package Imports
+from pytkwrap.gtk3 import GTK3ListStore
+
 # noinspection PyProtectedMember
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.icon import GTK3IconView
-from pytkwrap.gtk3.mixins import GTK3WidgetAttributes, GTK3WidgetProperties
+from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 from tests.gtk3.conftest import BaseGTK3GObjectTests, filter_gtk_messages
 from tests.gtk3.constants import (
     EXPECTED_GOBJECT_ATTRIBUTES,
@@ -34,8 +36,6 @@ from tests.gtk3.icon.constants import (
 )
 
 
-@pytest.mark.usefixtures("filter_gtk_messages")
-@pytest.mark.usefixtures("suppress_stderr")
 class TestGTK3IconView(BaseGTK3GObjectTests):
     """Test class for the GTK3IconView class."""
 
@@ -99,7 +99,8 @@ class TestGTK3IconView(BaseGTK3GObjectTests):
         assert dut.do_get_property("tooltip_column") == -1
 
     @pytest.mark.unit
-    @pytest.mark.filterwarnings("ignore:gtk_list_store_get_column_type")
+    @pytest.mark.filter_gtk_messages("gtk_list_store_get_column_type")
+    @pytest.mark.filter_gtk_messages("gtk_icon_view_set_model")
     def test_do_set_properties(self, filter_gtk_messages):
         """Should set properties to the values passed in the GTK3WidgetProperties."""
         _model = Gtk.ListStore()
@@ -156,3 +157,39 @@ class TestGTK3IconView(BaseGTK3GObjectTests):
         assert dut.get_text_column() == 1
         assert dut.get_property("tooltip_column") == 2
         assert dut.get_tooltip_column() == 2
+
+    @pytest.mark.unit
+    def test_cursor(self):
+        """Should return the cursor for the GTK3IconView selection."""
+        _model = GTK3ListStore([str], 1, 1)
+        _model.do_insert_row(["Test String"])
+        _path = _model.get_path(_model.get_iter_first())
+
+        dut = self.make_dut(model=_model)
+
+        assert dut.cursor == (False, None, None)
+
+        dut.set_cursor(_path)
+
+        assert dut.cursor == (True, _path, None)
+
+    @pytest.mark.unit
+    def test_selected_items(self):
+        """Should return a list of paths for all the selected items."""
+        _model = GTK3ListStore([str], 1, 5)
+        for i in range(4):
+            _model.do_insert_row([f"Test String {i}"])
+        _path = _model.get_path(_model.get_iter_first())
+
+        dut = self.make_dut(model=_model)
+        dut.select_path(_path)
+
+        assert dut.selected_items == [_path]
+
+    @pytest.mark.unit
+    def test_visible_range(self):
+        """Should return None as there will be no visible range in a test
+        environment."""
+        dut = self.make_dut()
+
+        assert dut.visible_range is None
