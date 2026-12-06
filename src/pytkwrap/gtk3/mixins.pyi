@@ -1,7 +1,4 @@
 # Standard Library Imports
-# Standard Library Imports
-# Standard Library Imports
-# Standard Library Imports
 from datetime import date
 from types import EllipsisType, FunctionType
 from typing import TypedDict
@@ -234,7 +231,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     is_focus: bool
     is_important: bool
     is_maximized: bool
-    item_orientation: Gtk.Orientation | None
+    item_orientation: Gtk.Orientation
     item_padding: int
     item_width: int
     job_name: str

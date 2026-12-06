@@ -88,7 +88,7 @@ class GTK3TreeModelMixin(GTK3GObjectMixin):
     def do_insert_row(
         self,
         values: list[object],
-        position: int | None = None,
+        position: int = -1,
         columns: list[int] | None = None,
         parent: Gtk.TreeIter | None = None,
         sibling: Gtk.TreeIter | None = None,
