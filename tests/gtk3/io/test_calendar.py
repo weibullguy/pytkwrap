@@ -13,7 +13,6 @@ from pubsub import pub
 
 # pytkwrap Package Imports
 # noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.io import GTK3Calendar
 from pytkwrap.gtk3.mixins import GTK3WidgetAttributes, GTK3WidgetProperties
 from tests.gtk3.conftest import BaseGTK3DataWidgetTests
@@ -263,3 +262,12 @@ class TestGTK3Calendar(BaseGTK3DataWidgetTests):
         assert not dut.get_day_is_marked(5)
         assert not dut.get_day_is_marked(15)
         assert not dut.get_day_is_marked(22)
+
+    @pytest.mark.unit
+    def test_do_get_value(self):
+        """Should return the selected date."""
+        _today = date.today()
+
+        dut = self.make_dut()
+
+        assert dut.do_get_value() == _today

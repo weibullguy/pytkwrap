@@ -169,7 +169,7 @@ class TestGTK3IconView(BaseGTK3GObjectTests):
 
         assert dut.cursor == (False, None, None)
 
-        dut.set_cursor(_path)
+        dut.set_cursor(_path, None, None)
 
         assert dut.cursor == (True, _path, None)
 
