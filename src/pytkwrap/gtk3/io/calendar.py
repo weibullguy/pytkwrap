@@ -1,13 +1,16 @@
 """The pytkwrap GTK3Calendar module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.Calendar.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 # pytkwrap Package Imports
 from pytkwrap.common.mixins import PyTkWrapAttributes
@@ -15,9 +18,34 @@ from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 from pytkwrap.gtk3.widget import GTK3WidgetMixin
 
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _CalendarHost
+
 
 class GTK3CalendarMixin(GTK3WidgetMixin):
-    """Mixin class for GTK3Calendar."""
+    """Mixin class for GTK3Calendar.
+
+    Attributes
+    ----------
+    _GTK3_CALENDAR_ATTRIBUTES : PyTkWrapAttributes
+        Attributes specific to the GTK3Calendar.
+    _GTK3_CALENDAR_PROPERTIES : GTK3WidgetProperties
+        Properties specific to the GTK3Calendar.
+    _GTK3_CALENDAR_SIGNALS : list[str]
+        List of signals specific to the GTK3Calendar.
+
+    Notes
+    -----
+    The following Gtk.Calendar methods are not wrapped in a convenience layer, but may
+    be called directly:
+
+        * get_day_is_marked(day)
+        * set_detail_func(func, *data)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/Calendar.html for details
+    on these methods.
+    """
 
     _GTK3_CALENDAR_ATTRIBUTES = PyTkWrapAttributes(
         default_value=date.today(),
@@ -63,7 +91,7 @@ class GTK3CalendarMixin(GTK3WidgetMixin):
         )
         self.dic_properties.update(self._GTK3_CALENDAR_PROPERTIES)
 
-    def do_get_value(self) -> date:
+    def do_get_value(self: _CalendarHost) -> date:
         """Retrieve a datetime.date representing the selected date in the GTK3Calendar.
 
         The Gtk.Calendar.get_date() method returns a tuple with the month between 0
@@ -75,16 +103,16 @@ class GTK3CalendarMixin(GTK3WidgetMixin):
             A datetime.date containing three integers representing date components
             (e.g., year, month, day).
         """
-        _date = self.get_date()
-        _year = _date.year
-        _month = _date.month + 1
-        _day = _date.day
+        _year, _month, _day = self.get_date()
+        _month += 1
 
         return date(*(_year, _month, _day))
 
     def do_set_properties(
-        self,
-        properties: Mapping[str, object] | list[list | tuple],
+        self: _CalendarHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3Calendar-specific properties.
 
@@ -95,7 +123,7 @@ class GTK3CalendarMixin(GTK3WidgetMixin):
             tuples with the property values to set for the GTK3Calendar.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
         self.set_detail_height_rows(self.dic_properties["detail_height_rows"])
         self.set_detail_width_chars(self.dic_properties["detail_width_chars"])
@@ -117,17 +145,13 @@ class GTK3CalendarMixin(GTK3WidgetMixin):
         )
         self.set_display_options(_display_options)
 
-        for _property in [
-            "day",
-            "month",
-            "year",
-        ]:
-            self.set_property(
-                _property.replace("_", "-"), self.dic_properties[_property]
-            )
+        self.set_property("day", self.dic_properties["day"])
+        self.set_property("month", self.dic_properties["month"])
+        self.set_property("year", self.dic_properties["year"])
 
     def do_set_value(
-        self, value: bool | date | float | int | object | str | tuple | None
+        self: _CalendarHost,
+        value: bool | date | float | int | object | str | tuple | None,
     ) -> None:
         """Set the current value of the GTK3Calendar.
 
@@ -144,11 +168,11 @@ class GTK3CalendarMixin(GTK3WidgetMixin):
             ):
                 _date = date(*cast(tuple[int, int, int], value))
             else:
-                super().do_set_value(value)
+                super().do_set_value(value)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
         elif isinstance(value, date):
             _date = value
         else:
-            super().do_set_value(value)
+            super().do_set_value(value)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
         if _date is None:
             return
@@ -156,7 +180,7 @@ class GTK3CalendarMixin(GTK3WidgetMixin):
         self.select_month(_date.month - 1, _date.year)
         self.select_day(_date.day)
 
-    def do_mark_day(self, day: int) -> None:
+    def do_mark_day(self: _CalendarHost, day: int) -> None:
         """Mark a day in the GTK3Calendar.
 
         Parameters
@@ -166,7 +190,7 @@ class GTK3CalendarMixin(GTK3WidgetMixin):
         """
         self.mark_day(day)
 
-    def do_unmark_day(self, day: int | None, unmark_all: bool) -> None:
+    def do_unmark_day(self: _CalendarHost, day: int | None, unmark_all: bool) -> None:
         """Unmark a day in the GTK3Calendar.
 
         Parameters
@@ -181,6 +205,11 @@ class GTK3CalendarMixin(GTK3WidgetMixin):
         else:
             self.unmark_day(day)
 
+    @property
+    def display_options(self: _CalendarHost) -> Gtk.CalendarDisplayOptions:
+        """The display options for the GTK3Calendar."""
+        return self.get_display_options()
+
 
 class GTK3Calendar(Gtk.Calendar, GTK3CalendarMixin):
     """Wrapper for version 3.0 Gtk.Calendar."""
@@ -189,8 +218,3 @@ class GTK3Calendar(Gtk.Calendar, GTK3CalendarMixin):
         """Initialize an instance of the GTK3Calendar."""
         Gtk.Calendar.__init__(self)
         GTK3CalendarMixin.__init__(self)
-
-    @property
-    def display_options(self) -> Gtk.CalendarDisplayOptions:
-        """Return the display options for the GTK3Calendar."""
-        return self.get_display_options()

@@ -4,11 +4,11 @@ NOTE: Sub-modules in this package must import siblings directly
 (e.g. from pytkwrap.gtk3.io.combo import GTK3ComboBox)
 and never through this __init__.py to avoid circular imports.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
 # pytkwrap Local Imports
+from ._protocols import _CalendarHost
 from .calendar import GTK3Calendar
 from .combobox import GTK3ComboBox
 from .comboboxtext import GTK3ComboBoxText
@@ -25,4 +25,5 @@ __all__ = [
     "GTK3Label",
     "GTK3SearchEntry",
     "GTK3TextView",
+    "_CalendarHost",
 ]
