@@ -1,4 +1,5 @@
 # Standard Library Imports
+# Standard Library Imports
 from datetime import date
 from types import EllipsisType, FunctionType
 from typing import TypedDict
@@ -67,7 +68,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     border_width: int
     bottom_margin: int
     buffer: Gtk.EntryBuffer | Gtk.TextBuffer | None
-    button_sensitivity: Gtk.SensitivityType | None
+    button_sensitivity: Gtk.SensitivityType
     buttons: Gtk.ButtonsType
     can_default: bool
     can_focus: bool

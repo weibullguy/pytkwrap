@@ -1,5 +1,5 @@
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
 from typing import Any
 
@@ -13,6 +13,9 @@ from pytkwrap.gtk3.container.container import GTK3ContainerMixin as GTK3Containe
 from pytkwrap.gtk3.mixins import GTK3WidgetAttributes as GTK3WidgetAttributes
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties as GTK3WidgetProperties
 
+# pytkwrap Local Imports
+from ._protocols import _ComboBoxHost as _ComboBoxHost
+
 class GTK3ComboBoxMixin(GTK3ContainerMixin):
     _DEFAULT_HEIGHT: int
     _DEFAULT_WIDTH: int
@@ -22,11 +25,11 @@ class GTK3ComboBoxMixin(GTK3ContainerMixin):
     display_index: int
     n_items: int
     def __init__(self, **kwargs) -> None: ...
-    def do_get_attribute(
-        self, attribute: str
-    ) -> bool | date | float | int | object | str | None: ...
     def do_set_properties(
-        self, properties: Mapping[str, object] | list[list | tuple]
+        self,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None: ...
     def do_get_options(self) -> dict[int, Any]: ...
     def do_load_combo(

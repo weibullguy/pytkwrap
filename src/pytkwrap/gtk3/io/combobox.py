@@ -1,13 +1,16 @@
 """The pytkwrap GTK3ComboBox module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.ComboBox.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 # Third Party Imports
 from gi.overrides.GdkPixbuf import Pixbuf  # type: ignore[import-untyped]
@@ -17,13 +20,43 @@ from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.container.container import GTK3ContainerMixin
 from pytkwrap.gtk3.mixins import GTK3WidgetAttributes, GTK3WidgetProperties
 
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _ComboBoxHost
+
 
 class GTK3ComboBoxMixin(GTK3ContainerMixin):
     """Mixin for GTK3ComboBox.
 
+    Attributes
+    ----------
+    _DEFAULT_HEIGHT: int
+        The default height of the GTK3ComboBox.
+    _DEFAULT_WIDTH: int
+        The default width of the GTK3ComboBox.
+    _GTK3_COMBOBOX_ATTRIBUTES : GTK3WidgetAttributes
+        Attributes specific to the GTK3ComboBox.
+    _GTK3_COMBOBOX_PROPERTIES : GTK3WidgetProperties
+        Properties specific to the GTK3ComboBox.
+    _GTK3_COMBOBOX_SIGNALS : list[str]
+        The list of signals specific to the GTK3ComboBox.
+
     Notes
     -----
-    GTK3ComboBox passes no widgets to its callback function.
+    The following Gtk.ComboBOx methods are not wrapped in a convenience layer, but may
+    be called directly:
+
+        * get_active_iter()
+        * get_has_entry()
+        * get_popup_accessible()
+        * popdown()
+        * popup()
+        * popup_for_device(device)
+        * set_active_iter(iter)
+        * set_row_separator_func(func, *data)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/ComboBox.html for details
+    on these methods.
     """
 
     # Define private class attributes.
@@ -75,28 +108,11 @@ class GTK3ComboBoxMixin(GTK3ContainerMixin):
         self.display_index = 0
         self.n_items = 0
 
-    def do_get_attribute(
-        self,
-        attribute: str,
-    ) -> bool | date | float | int | object | str | None:
-        """Get the value of the requested attribute.
-
-        Parameters
-        ----------
-        attribute : str
-            The name of the attribute to retrieve.
-
-        Returns
-        -------
-        bool | date | float | int | object | str | None
-            The value of the requested attribute.
-        """
-        if attribute in self._GTK3_COMBOBOX_ATTRIBUTES:
-            return self.dic_attributes[attribute]
-        return super().do_get_attribute(attribute)
-
     def do_set_properties(
-        self, properties: Mapping[str, object] | list[list | tuple]
+        self: _ComboBoxHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3ComboBox-specific properties.
 
@@ -107,7 +123,7 @@ class GTK3ComboBoxMixin(GTK3ContainerMixin):
             tuples with the property values to set for the GTK3ComboBox.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
         self.set_active(self.dic_properties["active"])
         self.set_active_id(self.dic_properties["active_id"])
@@ -121,12 +137,9 @@ class GTK3ComboBoxMixin(GTK3ContainerMixin):
         self.set_wrap_width(self.dic_properties["wrap_width"])
         self.set_model(self.dic_properties["model"])
 
-        for _property in [
-            "has_frame",
-        ]:
-            self.set_property(_property, self.dic_properties[_property])
+        self.set_property("has-frame", self.dic_properties["has_frame"])
 
-    def do_get_options(self) -> dict[int, Any]:
+    def do_get_options(self: _ComboBoxHost) -> dict[int, Any]:
         """Retrieve all the options in the GTK3ComboBox.
 
         Returns
@@ -152,7 +165,7 @@ class GTK3ComboBoxMixin(GTK3ContainerMixin):
         return _options
 
     def do_load_combo(
-        self,
+        self: _ComboBoxHost,
         entries: list[
             str | list[str | int | Pixbuf | None] | tuple[str | int | Pixbuf | None],
         ],
@@ -173,17 +186,22 @@ class GTK3ComboBoxMixin(GTK3ContainerMixin):
 
         self.dic_properties["model"].clear()
 
-        _hid = self.dic_handler_id[self.dic_attributes["edit_signal"]]
+        _hid = self.dic_handler_id[str(self.dic_attributes["edit_signal"])]
         if _hid != -1:
-            with self.handler_block(_hid):
+            self.handler_block(_hid)
+            try:
                 self.dic_properties["model"].append([""] * self.n_items)
                 for _entry in entries:
                     if isinstance(_entry, (list, tuple)):
                         self.dic_properties["model"].append(_entry)
                     else:
                         self.dic_properties["model"].append([_entry])
+            finally:
+                self.handler_unblock(_hid)
 
-    def do_get_value(self, index: int | None = None, ident: str | None = None) -> str:
+    def do_get_value(
+        self: _ComboBoxHost, index: int | None = None, ident: str | None = None
+    ) -> str:
         """Return the value in the index column for the active row or in the ident row.
 
         Parameters
@@ -211,7 +229,7 @@ class GTK3ComboBoxMixin(GTK3ContainerMixin):
         return self.get_value_at_index(index)
 
     def do_set_value(
-        self,
+        self: _ComboBoxHost,
         value: bool | date | float | int | object | str | tuple | None,
     ) -> None:
         """Set the GTK3ComboBox active selection.
@@ -228,9 +246,11 @@ class GTK3ComboBoxMixin(GTK3ContainerMixin):
         elif isinstance(value, str):
             self.set_active_id(value)
         else:
-            super().do_set_value(value)
+            super().do_set_value(  # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
+                value
+            )
 
-    def get_value_at_id(self, ident: str) -> str:
+    def get_value_at_id(self: _ComboBoxHost, ident: str) -> str:
         """Return the value in the GTK3ComboBox model at display_index found with <id_>.
 
         Parameters
@@ -266,7 +286,7 @@ class GTK3ComboBoxMixin(GTK3ContainerMixin):
 
         return ""
 
-    def get_value_at_index(self, display_index: int = -1) -> str:
+    def get_value_at_index(self: _ComboBoxHost, display_index: int = -1) -> str:
         """Return the value in the GTk3ComboBox model found at <display_index> position.
 
         Parameters
