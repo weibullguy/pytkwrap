@@ -42,7 +42,6 @@ from tests.gtk3.io.constants import (
 )
 
 
-@pytest.mark.usefixtures("suppress_stderr")
 class TestGTK3ComboBox(BaseGTK3DataWidgetTests):
     """Test class for the GTK3ComboBox."""
 
@@ -199,7 +198,9 @@ class TestGTK3ComboBox(BaseGTK3DataWidgetTests):
         assert dut.do_get_attribute("edit_signal") == "combobox_changed"
 
     @pytest.mark.unit
-    @pytest.mark.filterwarnings("ignore:gtk_combo_box_set_entry_text_column")
+    @pytest.mark.filter_gtk_messages("gtk_cell_view_set_displayed_row")
+    @pytest.mark.filter_gtk_messages("gtk_combo_box_set_entry_text_column")
+    @pytest.mark.filter_gtk_messages("gtk_tree_model_get_n_columns")
     def test_do_set_properties_default(self, filter_gtk_messages):
         """Should set properties to default values when passed an empty
         GTK3WidgetProperties."""
