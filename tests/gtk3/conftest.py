@@ -286,7 +286,11 @@ class BaseGTK3GObjectTests(TestPyTkWrapMixin):
             dut.do_set_callbacks("event", dut.non_existent_callback)
 
     @pytest.mark.unit
-    def test_do_set_properties_default(self):
+    @pytest.mark.filter_gtk_messages("gtk_cell_view_set_displayed_row")
+    @pytest.mark.filter_gtk_messages("gtk_combo_box_set_entry_text_column")
+    @pytest.mark.filter_gtk_messages("gtk_combo_box_set_id_column")
+    @pytest.mark.filter_gtk_messages("gtk_tree_model_get_n_columns")
+    def test_do_set_properties_default(self, filter_gtk_messages):
         dut = self.make_dut()
         dut.do_set_properties(GTK3WidgetProperties())
 
@@ -327,7 +331,8 @@ class BaseGTK3DataWidgetTests(BaseGTK3GObjectTests):
             assert dut.do_get_value() == _value[1]
 
     @pytest.mark.unit
-    def test_do_update_none_value(self):
+    @pytest.mark.filter_gtk_messages("gtk_cell_view_set_displayed_row")
+    def test_do_update_none_value(self, filter_gtk_messages):
         """Should update the properties with the default values when passed a data
         package with a value of None."""
         dut = self.make_dut()

@@ -40,7 +40,6 @@ from tests.gtk3.io.constants import (
 )
 
 
-@pytest.mark.usefixtures("suppress_stderr")
 class TestGTK3ComboBoxText(BaseGTK3DataWidgetTests):
     """Test class for the GTK3ComboBoxText."""
 
@@ -225,7 +224,7 @@ class TestGTK3ComboBoxText(BaseGTK3DataWidgetTests):
         _model = Gtk.ListStore(GObject.TYPE_STRING)
         dut = self.make_dut(model=_model)
         dut.dic_attributes["send_topic"] = "combo_changed"
-        dut.do_set_callbacks(dut.dic_attributes["edit_signal"], dut.do_update)
+        dut.do_set_callbacks(dut.dic_attributes["edit_signal"], dut.on_changed)
         pub.subscribe(dut.do_update, "rootTopic")
         dut.do_load_combo(SIMPLE_TEST_LIST)
 
@@ -243,7 +242,7 @@ class TestGTK3ComboBoxText(BaseGTK3DataWidgetTests):
         _model = Gtk.ListStore(GObject.TYPE_STRING)
         dut = self.make_dut(model=_model)
         dut.dic_attributes["send_topic"] = "combo_changed"
-        dut.do_set_callbacks(dut.dic_attributes["edit_signal"], dut.do_update)
+        dut.do_set_callbacks(dut.dic_attributes["edit_signal"], dut.on_changed)
         pub.subscribe(dut.do_update, "rootTopic")
         dut.do_load_combo(SIMPLE_TEST_LIST)
         dut.set_active(1)
@@ -291,7 +290,7 @@ class TestGTK3ComboBoxText(BaseGTK3DataWidgetTests):
         assert dut.get_active_text() == "Index 3"
 
     @pytest.mark.unit
-    @pytest.mark.filterwarnings("ignore:gtk_combo_box_text_remove")
+    @pytest.mark.filter_gtk_messages("gtk_combo_box_text_remove")
     def test_do_clear_all(self, filter_gtk_messages):
         """Clear all entries in the GTK3ComboBoxText."""
         _model = Gtk.ListStore(GObject.TYPE_STRING)
@@ -346,7 +345,7 @@ class TestGTK3ComboBoxText(BaseGTK3DataWidgetTests):
         }
 
     @pytest.mark.unit
-    @pytest.mark.filterwarnings("ignore:gtk_combo_box_set_id_column")
+    @pytest.mark.filter_gtk_messages("gtk_combo_box_set_id_column")
     def test_do_add_entry_with_ident(self, filter_gtk_messages):
         """Add an entry to the GTK3ComboBoxText at position with an id."""
         _model = Gtk.ListStore(GObject.TYPE_STRING, GObject.TYPE_STRING)
@@ -368,3 +367,26 @@ class TestGTK3ComboBoxText(BaseGTK3DataWidgetTests):
         assert _model.get_value(dut.get_active_iter(), dut.get_id_column()) is None
         dut.set_active(3)
         assert _model.get_value(dut.get_active_iter(), dut.get_id_column()) == "new"
+
+    @pytest.mark.unit
+    @pytest.mark.filter_gtk_messages("gtk_combo_box_set_id_column")
+    def test_active_text(self, filter_gtk_messages):
+        """Should return the active text."""
+        _model = Gtk.ListStore(GObject.TYPE_STRING, GObject.TYPE_STRING)
+        dut = self.make_dut(model=_model)
+        dut.set_id_column(2)
+        dut.do_set_callbacks("changed", self.mock_callback)
+        dut.do_load_combo(SIMPLE_TEST_LIST)
+
+        dut.do_add_entry("New Entry", 3, ident="new")
+        assert dut.do_get_options() == {
+            0: "",
+            1: "Index 1",
+            2: "Index 2",
+            3: "New Entry",
+            4: "Index 3",
+        }
+
+        dut.set_active(2)
+
+        assert dut.active_text == "Index 2"
