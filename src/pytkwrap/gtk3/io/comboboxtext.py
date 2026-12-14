@@ -1,8 +1,14 @@
 """The pytkwrap GTK3ComboBoxText module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.ComboBoxText.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
+
+from __future__ import annotations
+
+# Standard Library Imports
+from typing import TYPE_CHECKING
 
 # Third Party Imports
 from gi.overrides.GdkPixbuf import Pixbuf  # type: ignore[import-untyped]
@@ -12,20 +18,42 @@ from pytkwrap.exceptions import WrongTypeError
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.io.combobox import GTK3ComboBoxMixin
 
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _ComboBoxTextHost
+
 
 class GTK3ComboBoxTextMixin(GTK3ComboBoxMixin):
     """Mixin for GTK3ComboBoxText.
 
+    Attributes
+    ----------
+    _DEFAULT_HEIGHT : int
+        The default height of the GTK3ComboBoxText.
+    _DEFAULT_WIDTH : int
+        The default width of the GTK3ComboBoxText.
+
     Notes
     -----
-    GTK3ComboBoxText passes no widgets to its callback function.
+    The following Gtk.ComboBoxText methods are not wrapped in a convenience layer,
+    but may be called directly:
+
+        * append(id, text)
+        * append_text(text)
+        * prepend(id, text)
+        * prepend_text(text)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/ComboBoxText.html for
+    details on these methods.
     """
 
     # Define private class attributes.
     _DEFAULT_HEIGHT: int = 30
     _DEFAULT_WIDTH: int = 200
 
-    def do_add_entry(self, entry: str, position: int, ident: str | None = None) -> None:
+    def do_add_entry(
+        self: _ComboBoxTextHost, entry: str, position: int, ident: str | None = None
+    ) -> None:
         """Add an entry to the GTK3ComboBoxText at index.
 
         Parameters
@@ -43,7 +71,7 @@ class GTK3ComboBoxTextMixin(GTK3ComboBoxMixin):
         else:
             self.insert_text(position, entry)
 
-    def do_clear_entry(self, index: int = -1) -> None:
+    def do_clear_entry(self: _ComboBoxTextHost, index: int = -1) -> None:
         """Clear the GTK3ComboBoxText entry at the specified index.
 
         Parameters
@@ -57,7 +85,7 @@ class GTK3ComboBoxTextMixin(GTK3ComboBoxMixin):
         self.remove(index)
 
     def do_load_combo(
-        self,
+        self: _ComboBoxTextHost,
         entries: list[
             str | list[str | int | Pixbuf | None] | tuple[str | int | Pixbuf | None],
         ],
@@ -80,11 +108,19 @@ class GTK3ComboBoxTextMixin(GTK3ComboBoxMixin):
         self.remove_all()
         self.insert_text(-1, "")
 
-        _hid = self.dic_handler_id[self.dic_attributes["edit_signal"]]
+        _hid = self.dic_handler_id[str(self.dic_attributes["edit_signal"])]
         if _hid != -1:
-            with self.handler_block(_hid):
+            self.handler_block(_hid)
+            try:
                 for _entry in entries:
-                    self.insert_text(-1, _entry)
+                    self.insert_text(-1, str(_entry))
+            finally:
+                self.handler_unblock(_hid)
+
+    @property
+    def active_text(self: _ComboBoxTextHost) -> str:
+        """The currently active text."""
+        return self.get_active_text()
 
 
 class GTK3ComboBoxText(Gtk.ComboBoxText, GTK3ComboBoxTextMixin):

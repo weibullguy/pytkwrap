@@ -7,6 +7,9 @@ from pytkwrap.exceptions import WrongTypeError as WrongTypeError
 from pytkwrap.gtk3._libs import Gtk as Gtk
 from pytkwrap.gtk3.io.combobox import GTK3ComboBoxMixin as GTK3ComboBoxMixin
 
+# pytkwrap Local Imports
+from ._protocols import _ComboBoxTextHost as _ComboBoxTextHost
+
 class GTK3ComboBoxTextMixin(GTK3ComboBoxMixin):
     _DEFAULT_HEIGHT: int
     _DEFAULT_WIDTH: int
@@ -20,6 +23,8 @@ class GTK3ComboBoxTextMixin(GTK3ComboBoxMixin):
             str | list[str | int | Pixbuf | None] | tuple[str | int | Pixbuf | None]
         ],
     ) -> None: ...
+    @property
+    def active_text(self) -> str: ...
 
 class GTK3ComboBoxText(Gtk.ComboBoxText, GTK3ComboBoxTextMixin):
     n_items: Incomplete
