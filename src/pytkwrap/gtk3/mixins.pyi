@@ -1,3 +1,5 @@
+"""Stub file for gtk3/mixins.py."""
+
 # Standard Library Imports
 from datetime import date
 from types import EllipsisType, FunctionType
@@ -130,7 +132,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     editable: bool
     editable_set: bool
     editing_canceled: bool
-    ellipsize: Pango.EllipsizeMode | None
+    ellipsize: Pango.EllipsizeMode
     ellipsize_set: bool
     embed_page_setup: bool
     enable_emoji_completion: bool
@@ -237,7 +239,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     item_width: int
     job_name: str
     justification: Gtk.Justification | None
-    justify: Gtk.Justification | None
+    justify: Gtk.Justification
     kinetic_scrolling: bool
     label: str | None
     label_fill: bool

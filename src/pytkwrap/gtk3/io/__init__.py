@@ -8,7 +8,13 @@ and never through this __init__.py to avoid circular imports.
 """
 
 # pytkwrap Local Imports
-from ._protocols import _CalendarHost, _ComboBoxHost, _ComboBoxTextHost, _EntryHost
+from ._protocols import (
+    _CalendarHost,
+    _ComboBoxHost,
+    _ComboBoxTextHost,
+    _EntryHost,
+    _LabelHost,
+)
 from .calendar import GTK3Calendar
 from .combobox import GTK3ComboBox
 from .comboboxtext import GTK3ComboBoxText
@@ -29,4 +35,5 @@ __all__ = [
     "_ComboBoxHost",
     "_ComboBoxTextHost",
     "_EntryHost",
+    "_LabelHost",
 ]

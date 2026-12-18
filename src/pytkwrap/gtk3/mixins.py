@@ -1,7 +1,6 @@
 """The pytkwrap GTK3 mixins module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
 # Standard Library Imports
@@ -138,7 +137,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     editable: bool
     editable_set: bool
     editing_canceled: bool
-    ellipsize: Pango.EllipsizeMode | None
+    ellipsize: Pango.EllipsizeMode
     ellipsize_set: bool
     embed_page_setup: bool
     enable_emoji_completion: bool
@@ -245,7 +244,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     item_width: int
     job_name: str
     justification: Gtk.Justification | None
-    justify: Gtk.Justification | None
+    justify: Gtk.Justification
     kinetic_scrolling: bool
     label: str | None
     label_fill: bool

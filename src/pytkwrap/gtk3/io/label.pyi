@@ -1,5 +1,5 @@
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
 
 # Third Party Imports
@@ -13,6 +13,9 @@ from pytkwrap.gtk3.mixins import GTK3WidgetProperties as GTK3WidgetProperties
 from pytkwrap.gtk3.widget import GTK3WidgetMixin as GTK3WidgetMixin
 from pytkwrap.utilities import none_to_default as none_to_default
 
+# pytkwrap Local Imports
+from ._protocols import _LabelHost as _LabelHost
+
 class GTK3LabelMixin(GTK3WidgetMixin):
     _DEFAULT_HEIGHT: int
     _DEFAULT_WIDTH: int
@@ -21,7 +24,10 @@ class GTK3LabelMixin(GTK3WidgetMixin):
     _GTK3_LABEL_SIGNALS: Incomplete
     def __init__(self, **kwargs) -> None: ...
     def do_set_properties(
-        self, properties: Mapping[str, object] | list[list | tuple]
+        self,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None: ...
     def do_get_value(self) -> float | int | str | None: ...
     def do_set_value(
@@ -30,6 +36,14 @@ class GTK3LabelMixin(GTK3WidgetMixin):
     def do_update(
         self, package: dict[str, bool | date | float | int | str | None]
     ) -> None: ...
+    @property
+    def layout(self) -> Pango.Layout: ...
+    @property
+    def layout_offsets(self) -> tuple[int, int]: ...
+    @property
+    def mnemonic_keyval(self) -> int: ...
+    @property
+    def selection_bounds(self) -> tuple[bool, int, int]: ...
 
 class GTK3Label(Gtk.Label, GTK3LabelMixin):
     def __init__(self, label: float | int | str = "") -> None: ...
