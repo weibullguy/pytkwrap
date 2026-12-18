@@ -13,7 +13,7 @@ except ImportError:
     print("Failed to import package gi; exiting.")
     sys.exit(1)
 # Third Party Imports
-from gi.repository import GObject, Gtk, Pango
+from gi.repository import Gtk, Pango
 
 # pytkwrap Package Imports
 from pytkwrap.utilities import FontDescription
@@ -248,6 +248,7 @@ EXPECTED_ENTRY_PROPERTIES = {
     "buffer": None,
     "caps_lock_warning": True,
     "completion": None,
+    "cursor_hadjustment": None,
     "editable": True,
     "editing_canceled": False,
     "enable_emoji_completion": False,

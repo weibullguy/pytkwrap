@@ -5,7 +5,6 @@
 """
 
 # Standard Library Imports
-import time
 from datetime import datetime
 
 # Third Party Imports
@@ -14,8 +13,9 @@ from pubsub import pub
 
 # pytkwrap Package Imports
 # noinspection PyProtectedMember
-from pytkwrap.exceptions import UnkSignalError
-from pytkwrap.gtk3._libs import GdkPixbuf, Gtk, Pango
+from pytkwrap.exceptions import UnkSignalError, WrongTypeError
+from pytkwrap.gtk3._libs import Gdk, GdkPixbuf, Gtk, Pango
+from pytkwrap.gtk3.adjustment import GTK3Adjustment
 from pytkwrap.gtk3.io import GTK3Entry
 from pytkwrap.gtk3.mixins import GTK3WidgetAttributes, GTK3WidgetProperties
 from pytkwrap.utilities import FontDescription
@@ -37,8 +37,6 @@ from tests.gtk3.io.constants import (
 )
 
 
-@pytest.mark.filter_warning("gtk_color_chooser_set_rgba")
-@pytest.mark.usefixtures("suppress_stderr")
 class TestGTK3Entry(BaseGTK3DataWidgetTests):
     """Test class for the GTK3Entry class."""
 
@@ -236,13 +234,15 @@ class TestGTK3Entry(BaseGTK3DataWidgetTests):
         """Set the default properties of a GTK3Entry when passed an empty
         GTK3WidgetProperties."""
         dut = self.make_dut()
-        dut.do_set_properties(GTK3WidgetProperties())
+        with pytest.raises(WrongTypeError):
+            dut.do_set_properties(GTK3WidgetProperties())
 
         assert not dut.do_get_property("activates_default")
         assert dut.do_get_property("attributes") is None
         assert dut.do_get_property("buffer") is None
         assert dut.do_get_property("caps_lock_warning")
         assert dut.do_get_property("completion") is None
+        assert dut.do_get_property("cursor_hadjustment") is None
         assert dut.do_get_property("editable")
         assert not dut.do_get_property("editing_canceled")
         assert not dut.do_get_property("enable_emoji_completion")
@@ -288,8 +288,11 @@ class TestGTK3Entry(BaseGTK3DataWidgetTests):
         assert dut.do_get_property("xalign") == 0.0
 
     @pytest.mark.unit
-    def test_do_set_properties(self):
+    @pytest.mark.filter_gtk_messages("unknown IM context type")
+    def test_do_set_properties(self, filter_gtk_messages):
         """Should set the properties of a GTK3Entry."""
+        _hadjustment = GTK3Adjustment()
+
         dut = self.make_dut()
         dut.do_set_properties(
             GTK3WidgetProperties(
@@ -301,6 +304,7 @@ class TestGTK3Entry(BaseGTK3DataWidgetTests):
                 ),
                 caps_lock_warning=False,
                 completion=Gtk.EntryCompletion(),
+                cursor_hadjustment=_hadjustment,
                 editable=False,
                 editing_canceled=True,
                 enable_emoji_completion=True,
@@ -359,6 +363,8 @@ class TestGTK3Entry(BaseGTK3DataWidgetTests):
         assert not dut.get_property("caps_lock_warning")
         assert isinstance(dut.get_property("completion"), Gtk.EntryCompletion)
         assert isinstance(dut.get_completion(), Gtk.EntryCompletion)
+        assert dut.do_get_property("cursor_hadjustment") == _hadjustment
+        assert dut.get_cursor_hadjustment() == _hadjustment
         assert not dut.get_property("editable")
         assert not dut.get_property("editing_canceled")
         assert dut.get_property("enable_emoji_completion")
@@ -425,6 +431,14 @@ class TestGTK3Entry(BaseGTK3DataWidgetTests):
         assert dut.get_width_chars() == 20
         assert dut.get_property("width-request") == 150
         assert dut.get_property("xalign") == pytest.approx(0.6)
+
+    @pytest.mark.unit
+    def test_do_set_buffer_none(self):
+        """Should raise a WrongTypeError when attempting to set buffer = None."""
+        dut = self.make_dut()
+
+        with pytest.raises(WrongTypeError):
+            dut.do_set_properties(GTK3WidgetProperties(buffer=None))
 
     @pytest.mark.unit
     def test_do_update(self):
@@ -588,3 +602,92 @@ class TestGTK3Entry(BaseGTK3DataWidgetTests):
         assert dut.dic_attributes["font_description"].style == "Oblique"
         assert dut.dic_attributes["font_description"].variant == "sMAll-Caps"
         assert dut.dic_attributes["font_description"].weight == "lighter"
+
+    @pytest.mark.unit
+    def test_do_insert_string(self):
+        dut = self.make_dut()
+        dut.do_set_properties(
+            GTK3WidgetProperties(
+                buffer=Gtk.EntryBuffer(),
+            )
+        )
+        dut.dic_properties["buffer"].set_text("Test Text", 9)
+
+        dut.do_insert_string(4, " Sexy", 5)
+
+        assert dut.do_get_value() == "Test Sexy Text"
+
+    @pytest.mark.unit
+    def test_do_insert_string_non_string(self):
+        dut = self.make_dut()
+        dut.do_set_properties(
+            GTK3WidgetProperties(
+                buffer=Gtk.EntryBuffer(),
+            )
+        )
+        dut.dic_properties["buffer"].set_text("Test Text", 9)
+
+        dut.do_insert_string(4, 8.6, 3)
+        dut.do_insert_string(12, 12, 3)
+
+        assert dut.do_get_value() == "Test8.6 Text12"
+
+    @pytest.mark.unit
+    def test_do_delete_string(self):
+        dut = self.make_dut()
+        dut.do_set_properties(
+            GTK3WidgetProperties(
+                buffer=Gtk.EntryBuffer(),
+            )
+        )
+        dut.dic_properties["buffer"].set_text("Test Sexy Text", 14)
+
+        dut.do_delete_string(4, 5)
+
+        assert dut.do_get_value() == "Test Text"
+
+    @pytest.mark.unit
+    def test_layout(self):
+        dut = self.make_dut()
+
+        assert isinstance(dut.layout, Pango.Layout)
+
+    @pytest.mark.unit
+    def test_layout_offsets(self):
+        dut = self.make_dut()
+
+        assert dut.layout_offsets == (1, -8)
+
+    @pytest.mark.unit
+    def test_text_area(self):
+        dut = self.make_dut()
+
+        assert isinstance(dut.text_area, Gdk.Rectangle)
+        assert dut.text_area.height == 0
+        assert dut.text_area.width == 0
+        assert dut.text_area.x == 0
+        assert dut.text_area.y == 0
+
+    @pytest.mark.unit
+    def test_bytes(self):
+        dut = self.make_dut()
+        dut.do_set_properties(
+            GTK3WidgetProperties(
+                buffer=Gtk.EntryBuffer(),
+            )
+        )
+        dut.dic_properties["buffer"].set_text("Test Text", 9)
+
+        assert dut.bytes == 9
+
+    @pytest.mark.unit
+    def test_length(self):
+        dut = self.make_dut()
+        dut.do_set_properties(
+            GTK3WidgetProperties(
+                buffer=Gtk.EntryBuffer(),
+            )
+        )
+        dut.dic_properties["buffer"].set_text("Test Text", 9)
+
+        assert dut.length == 9
