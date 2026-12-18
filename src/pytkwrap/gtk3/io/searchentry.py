@@ -1,7 +1,8 @@
 """The pytkwrap GTK3SearchEntry module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.SearchEntry.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
 # pytkwrap Package Imports
@@ -19,7 +20,13 @@ class GTK3SearchEntryMixin(GTK3EntryMixin):
 
     Notes
     -----
-    GTK3SearchEntry passes no widgets to its callback function.
+    The following Gtk.SearchEntry methods are not wrapped in a convenience layer,
+    but may be called directly:
+
+        * handle_event(event)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/SearchEntry.html for
+    details on these methods.
     """
 
     _GTK3_SEARCHENTRY_SIGNALS: list[str] = [
