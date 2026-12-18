@@ -107,6 +107,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     current_alpha: int
     current_page: int
     current_rgba: Gdk.RGBA | None
+    cursor_hadjustment: Gtk.Adjustment | None
     cursor_position: int
     cursor_visible: bool
     custom_tab_label: str | None
@@ -227,8 +228,8 @@ class GTK3WidgetProperties(TypedDict, total=False):
     inline_completion: bool
     inline_selection: bool
     inner_border: Gtk.Border | None
-    input_hints: Gtk.InputHints | None
-    input_purpose: Gtk.InputPurpose | None
+    input_hints: Gtk.InputHints
+    input_purpose: Gtk.InputPurpose
     interpolate_size: bool
     inverted: bool
     invisible_char: int | str
