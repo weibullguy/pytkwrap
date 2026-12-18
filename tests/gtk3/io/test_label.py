@@ -9,8 +9,7 @@ import pytest
 from pubsub import pub
 
 # pytkwrap Package Imports
-# noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, Gtk, Pango
+from pytkwrap.gtk3._libs import Gtk, Pango
 from pytkwrap.gtk3.io import GTK3Label
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 from tests.gtk3.conftest import BaseGTK3DataWidgetTests
@@ -229,3 +228,28 @@ class TestGTK3Label(BaseGTK3DataWidgetTests):
         pub.sendMessage("rootTopic", package={-1: None})
 
         assert dut.dic_attributes == self.expected_attributes
+
+    @pytest.mark.unit
+    def test_layout(self):
+        dut = self.make_dut()
+
+        assert isinstance(dut.layout, Pango.Layout)
+
+    @pytest.mark.unit
+    def test_layout_offsets(self):
+        dut = self.make_dut()
+
+        assert dut.layout_offsets == (0, -10)
+
+    @pytest.mark.unit
+    def test_mnemonic_keyval(self):
+        dut = self.make_dut()
+        dut.set_label("Test Label")
+
+        assert isinstance(dut.mnemonic_keyval, int)
+
+    @pytest.mark.unit
+    def test_selection_bound(self):
+        dut = self.make_dut()
+
+        assert dut.selection_bounds == (False, 0, 0)
