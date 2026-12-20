@@ -243,7 +243,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     item_padding: int
     item_width: int
     job_name: str
-    justification: Gtk.Justification | None
+    justification: Gtk.Justification
     justify: Gtk.Justification
     kinetic_scrolling: bool
     label: str | None

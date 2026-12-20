@@ -14,6 +14,7 @@ from ._protocols import (
     _ComboBoxTextHost,
     _EntryHost,
     _LabelHost,
+    _TextViewHost,
 )
 from .calendar import GTK3Calendar
 from .combobox import GTK3ComboBox
@@ -36,4 +37,5 @@ __all__ = [
     "_ComboBoxTextHost",
     "_EntryHost",
     "_LabelHost",
+    "_TextViewHost",
 ]
