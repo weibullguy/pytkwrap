@@ -1,7 +1,8 @@
 """The pytkwrap GTK3Fixed module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.Fixed.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
 # pytkwrap Package Imports
@@ -14,7 +15,14 @@ class GTK3Fixed(Gtk.Fixed, GTK3ContainerMixin):
 
     Notes
     -----
-    GTK3Fixed passes no widgets to its callback function.
+    The following Gtk.Fixed methods are not wrapped in a convenience layer, but may be
+    called directly:
+
+        * move(widget, x, y)
+        * put(widget, x, y)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/Fixed.html for details
+    on these methods.
     """
 
     def __init__(self) -> None:
