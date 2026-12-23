@@ -8,8 +8,6 @@
 import pytest
 
 # pytkwrap Package Imports
-# noinspection PyProtectedMember
-from pytkwrap.gtk3._libs import Gdk, Gtk
 from pytkwrap.gtk3.layout import GTK3GLArea
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 from tests.gtk3.conftest import BaseGTK3GObjectTests
@@ -81,3 +79,10 @@ class TestGTK3GLArea(BaseGTK3GObjectTests):
         assert dut.get_has_stencil_buffer()
         assert dut.get_property("use_es")
         assert dut.get_use_es()
+
+    @pytest.mark.unit
+    def test_context(self):
+        """Should return the Gdk.GLContext object."""
+        dut = self.make_dut()
+
+        assert dut.context is None
