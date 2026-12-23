@@ -9,7 +9,7 @@ from collections.abc import Mapping, Sequence
 from typing import Protocol
 
 # pytkwrap Package Imports
-from pytkwrap.gtk3._libs import Gtk
+from pytkwrap.gtk3._libs import Gdk, Gtk
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
 
 
@@ -51,3 +51,29 @@ class _FlowBoxHost(Protocol):
     def set_min_children_per_line(self, min_children_per_line: int) -> None: ...
     def set_row_spacing(self, row_spacing: int) -> None: ...
     def set_selection_mode(self, selection_mode: Gtk.SelectionMode) -> None: ...
+
+
+class _GLAreaHost(Protocol):
+
+    dic_handler_id: dict[str, int]
+    dic_properties: GTK3WidgetProperties
+
+    # pytkwrap-specific methods.
+    def do_set_properties(
+        self,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
+    ) -> None: ...
+
+    # pytkwrap-specific managed attributes.
+    @property
+    def context(self) -> Gdk.GLContext | None: ...
+
+    # Gtk3 API methods.
+    def get_context(self) -> Gdk.GLContext | None: ...
+    def set_auto_render(self, auto_render: bool) -> None: ...
+    def set_has_alpha(self, has_alpha: bool) -> None: ...
+    def set_has_depth_buffer(self, has_depth_buffer: bool) -> None: ...
+    def set_has_stencil_buffer(self, has_stencil_buffer: bool) -> None: ...
+    def set_use_es(self, use_es: bool) -> None: ...

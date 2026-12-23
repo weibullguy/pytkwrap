@@ -1,6 +1,6 @@
 """The pytkwrap GTK3FlowBox module.
 
-Convenience wrapper for working with Gtk.GlowBox.
+Convenience wrapper for working with Gtk.FlowBox.
 
 .. moduleauthor:: Doyle "weibullguy" Rowland
 """
