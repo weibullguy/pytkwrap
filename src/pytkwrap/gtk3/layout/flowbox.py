@@ -1,16 +1,24 @@
 """The pytkwrap GTK3FlowBox module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.GlowBox.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING
 
 # pytkwrap Package Imports
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.container.container import GTK3ContainerMixin
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
+
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _FlowBoxHost
 
 
 class GTK3FlowBoxMixin(GTK3ContainerMixin):
@@ -18,7 +26,22 @@ class GTK3FlowBoxMixin(GTK3ContainerMixin):
 
     Notes
     -----
-    GTK3FlowBox passes no widgets to its callback function.
+    The following Gtk.FlowBox methods are not wrapped in a convenience layer, but may
+    be called directly:
+
+        * bind_model(model, create_widget_func, *user_data)
+        * invalidate_filter()
+        * invalidate_sort()
+        * select_all()
+        * select_child(child)
+        * selected_foreach(func, *data)
+        * set_filter_func(filter_func, *user_data)
+        * set_sort_func(sort_func, *user_data)
+        * unselect_all()
+        * unselect_child(child)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/FlowBox.html for details
+    on these methods.
     """
 
     _GTK3_FLOWBOX_PROPERTIES = GTK3WidgetProperties(
@@ -51,8 +74,10 @@ class GTK3FlowBoxMixin(GTK3ContainerMixin):
         self.dic_properties.update(self._GTK3_FLOWBOX_PROPERTIES)
 
     def do_set_properties(
-        self,
-        properties: Mapping[str, object] | list[list | tuple],
+        self: _FlowBoxHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3FlowBox-specific properties.
 
@@ -63,7 +88,7 @@ class GTK3FlowBoxMixin(GTK3ContainerMixin):
             tuples with the property values to set for the GTK3FlowBox.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
         self.set_activate_on_single_click(
             self.dic_properties["activate_on_single_click"]
@@ -75,7 +100,10 @@ class GTK3FlowBoxMixin(GTK3ContainerMixin):
         self.set_row_spacing(self.dic_properties["row_spacing"])
         self.set_selection_mode(self.dic_properties["selection_mode"])
 
-    def do_populate_flowbox(self, widgets: list[tuple[Gtk.Widget, int]]) -> None:
+    def do_populate_flowbox(
+        self: _FlowBoxHost,
+        widgets: list[tuple[Gtk.Widget, int]],
+    ) -> None:
         """Populate the GTK3FlowBox with the given widgets at the given positions.
 
         Parameters
@@ -87,7 +115,7 @@ class GTK3FlowBoxMixin(GTK3ContainerMixin):
         for _widget in widgets:
             self.insert(_widget[0], _widget[1])
 
-    def do_unpopulate_flowbox(self, index: list[int]) -> None:
+    def do_unpopulate_flowbox(self: _FlowBoxHost, index: list[int]) -> None:
         """Remove widget(s) at indices from the GTK3FlowBox.
 
         Parameters
@@ -106,8 +134,40 @@ class GTK3FlowBoxMixin(GTK3ContainerMixin):
         GTK3FlowBox with three or more widgets.
         """
         for _index in index:
-            _child = self.get_child_at_index(_index)
+            _child = self.do_get_child(_index)
             self.remove(_child)
+
+    def do_get_child(
+        self: _FlowBoxHost,
+        index: int = 0,
+        x: int = -1,
+        y: int = -1,
+    ) -> Gtk.FlowBoxChild:
+        """Get the requested child by index or position.
+
+        Parameters
+        ----------
+        index : int
+            The position of the requested child.
+        x : int
+            The x coordinate of the child.
+        y : int
+            The y coordinate of the child.
+
+        Returns
+        -------
+        Gtk.FlowBoxChild | None
+            The requested child widget or None in case no child widget exists at
+            index or the x, y coordinates.
+        """
+        if x > -1 and y > -1:
+            return self.get_child_at_pos(x, y)
+        return self.get_child_at_index(index)
+
+    @property
+    def selected_children(self: _FlowBoxHost) -> list[Gtk.FlowBoxChild]:
+        """The list of selected children widgets."""
+        return self.get_selected_children()
 
 
 class GTK3FlowBox(Gtk.FlowBox, GTK3FlowBoxMixin):
