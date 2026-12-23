@@ -182,3 +182,30 @@ class TestGTK3FlowBox(BaseGTK3GObjectTests):
 
         with pytest.raises(TypeError):
             dut.do_unpopulate_flowbox([3])
+
+    @pytest.mark.unit
+    def test_do_get_child(self):
+        """Should return the requested child widget."""
+        _entry_1 = GTK3Entry()
+        _entry_2 = GTK3Entry()
+
+        dut = self.make_dut()
+        dut.do_populate_flowbox([(_entry_1, -1), (_entry_2, -1)])
+
+        assert dut.do_get_child(0).get_child() == _entry_1
+        assert dut.do_get_child(1).get_child() == _entry_2
+
+    @pytest.mark.unit
+    def test_selected_children(self):
+        """Should return a list of selected child widgets."""
+        _entry_1 = GTK3Entry()
+        _entry_2 = GTK3Entry()
+
+        dut = self.make_dut()
+        dut.do_populate_flowbox([(_entry_1, -1), (_entry_2, -1)])
+        _child = dut.do_get_child(0)
+        dut.select_child(_child)
+
+        assert isinstance(dut.selected_children, list)
+        assert isinstance(dut.selected_children[0], Gtk.FlowBoxChild)
+        assert dut.selected_children[0].get_child() == _entry_1
