@@ -8,7 +8,7 @@ and never through this __init__.py to avoid circular imports.
 """
 
 # pytkwrap Local Imports
-from ._protocols import _FlowBoxHost, _GLAreaHost
+from ._protocols import _FlowBoxHost, _GLAreaHost, _GridHost
 from .drawingarea import GTK3DrawingArea
 from .fixed import GTK3Fixed
 from .flowbox import GTK3FlowBox
@@ -25,4 +25,5 @@ __all__ = [
     "GTK3Layout",
     "_FlowBoxHost",
     "_GLAreaHost",
+    "_GridHost",
 ]

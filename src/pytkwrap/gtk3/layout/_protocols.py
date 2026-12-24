@@ -10,7 +10,7 @@ from typing import Protocol
 
 # pytkwrap Package Imports
 from pytkwrap.gtk3._libs import Gdk, Gtk
-from pytkwrap.gtk3.mixins import GTK3WidgetProperties
+from pytkwrap.gtk3.mixins import GTK3WidgetAttributes, GTK3WidgetProperties
 
 
 class _FlowBoxHost(Protocol):
@@ -77,3 +77,68 @@ class _GLAreaHost(Protocol):
     def set_has_depth_buffer(self, has_depth_buffer: bool) -> None: ...
     def set_has_stencil_buffer(self, has_stencil_buffer: bool) -> None: ...
     def set_use_es(self, use_es: bool) -> None: ...
+
+
+class _GridHost(Protocol):
+
+    dic_attributes: GTK3WidgetAttributes
+    dic_properties: GTK3WidgetProperties
+
+    # pytkwrap-specific methods.
+    def do_set_properties(
+        self,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
+    ) -> None: ...
+    def do_build_grid(
+        self,
+        columns: Sequence[int] | None = None,
+        rows: Sequence[int] | None = None,
+        siblings: Sequence[Gtk.Widget] | None = None,
+        sides: Sequence[Sequence[Gtk.PositionType]] | None = None,
+    ) -> None: ...
+    def do_populate_grid(
+        self,
+        widgets: Sequence[Gtk.Widget],
+        positions: Sequence[Sequence[int]],
+        sizes: Sequence[Sequence[int]],
+        siblings: Sequence[Gtk.Widget] | None = None,
+        sides: Sequence[Gtk.PositionType] | None = None,
+    ) -> None: ...
+    def _build_grid_with_column_row_count(
+        self,
+        columns: Sequence[int] | None,
+        rows: Sequence[int] | None,
+    ) -> None: ...
+    def _build_grid_with_siblings_and_sides(
+        self,
+        siblings: Sequence[Gtk.Widget],
+        sides: Sequence[Sequence[Gtk.PositionType]],
+    ) -> None: ...
+
+    # Gtk3 API methods.
+    def attach(
+        self,
+        widget: Gtk.Widget,
+        left: int,
+        top: int,
+        width: int,
+        height: int,
+    ) -> None: ...
+    def attach_next_to(
+        self,
+        child: Gtk.Widget,
+        sibling: Gtk.Widget | None,
+        side: Gtk.PositionType,
+        width: int,
+        height: int,
+    ) -> None: ...
+    def insert_column(self, position: int) -> None: ...
+    def insert_next_to(self, sibling: Gtk.Widget, side: Gtk.PositionType) -> None: ...
+    def insert_row(self, position: int) -> None: ...
+    def set_baseline_row(self, baseline_row: int) -> None: ...
+    def set_column_homogeneous(self, column_homogeneous: bool) -> None: ...
+    def set_column_spacing(self, column_spacing: int) -> None: ...
+    def set_row_homogeneous(self, row_homogeneous: bool) -> None: ...
+    def set_row_spacing(self, row_spacing: int) -> None: ...

@@ -1,16 +1,24 @@
 """The pytkwrap GTK3Grid module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.Grid.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
+
+from __future__ import annotations
 
 # Standard Library Imports
 from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING
 
 # pytkwrap Package Imports
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.container.container import GTK3ContainerMixin
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
+
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _GridHost
 
 
 class GTK3GridMixin(GTK3ContainerMixin):
@@ -25,7 +33,17 @@ class GTK3GridMixin(GTK3ContainerMixin):
 
     Notes
     -----
-    GTK3Grid passes no widgets to its callback function.
+    The following Gtk.Grid methods are not wrapped in a convenience layer, but may
+    be called directly:
+
+        * get_child_at(left, top)
+        * get_row_baseline_position(row)
+        * remove_column(position)
+        * remove_row(position)
+        * set_row_baseline_position(row, position)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/Grid.html for details
+    on these methods.
     """
 
     _GTK3_GRID_ATTRIBUTES = {"n_columns": 1, "n_rows": 1}
@@ -46,8 +64,10 @@ class GTK3GridMixin(GTK3ContainerMixin):
         self.dic_properties.update(self._GTK3_GRID_PROPERTIES)
 
     def do_set_properties(
-        self,
-        properties: Mapping[str, object] | list[list | tuple],
+        self: _GridHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3Grid-specific properties.
 
@@ -58,7 +78,7 @@ class GTK3GridMixin(GTK3ContainerMixin):
             tuples with the property values to set for the GTK3Grid.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
         self.set_baseline_row(self.dic_properties["baseline_row"])
         self.set_column_homogeneous(self.dic_properties["column_homogeneous"])
@@ -67,7 +87,7 @@ class GTK3GridMixin(GTK3ContainerMixin):
         self.set_row_spacing(self.dic_properties["row_spacing"])
 
     def do_build_grid(
-        self,
+        self: _GridHost,
         columns: Sequence[int] | None = None,
         rows: Sequence[int] | None = None,
         siblings: Sequence[Gtk.Widget] | None = None,
@@ -95,7 +115,7 @@ class GTK3GridMixin(GTK3ContainerMixin):
         return self._build_grid_with_column_row_count(columns, rows)
 
     def do_populate_grid(
-        self,
+        self: _GridHost,
         widgets: Sequence[Gtk.Widget],
         positions: Sequence[Sequence[int]],
         sizes: Sequence[Sequence[int]],
@@ -151,7 +171,7 @@ class GTK3GridMixin(GTK3ContainerMixin):
                 )
 
     def _build_grid_with_column_row_count(
-        self,
+        self: _GridHost,
         columns: Sequence[int] | None,
         rows: Sequence[int] | None,
     ) -> None:
@@ -175,7 +195,7 @@ class GTK3GridMixin(GTK3ContainerMixin):
                 self.dic_attributes["n_rows"] += 1
 
     def _build_grid_with_siblings_and_sides(
-        self,
+        self: _GridHost,
         siblings: Sequence[Gtk.Widget],
         sides: Sequence[Sequence[Gtk.PositionType]],
     ) -> None:

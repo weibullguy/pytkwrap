@@ -44,8 +44,8 @@ class PyTkWrapAttributes(TypedDict, total=False):
     format: str | None
     index: int | None
     listen_topic: str | None
-    n_columns: int | None
-    n_rows: int | None
+    n_columns: int
+    n_rows: int
     send_topic: str | None
     x_pos: float | int | None
     y_pos: float | int | None
@@ -68,8 +68,8 @@ class PyTkWrapMixin(Generic[A]):
         format=None,
         index=None,
         listen_topic=None,
-        n_columns=None,
-        n_rows=None,
+        n_columns=0,
+        n_rows=0,
         send_topic=None,
         x_pos=None,
         y_pos=None,

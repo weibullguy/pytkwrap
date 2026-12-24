@@ -27,8 +27,8 @@ class PyTkWrapAttributes(TypedDict, total=False):
     format: str | None
     index: int | None
     listen_topic: str | None
-    n_columns: int | None
-    n_rows: int | None
+    n_columns: int
+    n_rows: int
     send_topic: str | None
     x_pos: float | int | None
     y_pos: float | int | None
