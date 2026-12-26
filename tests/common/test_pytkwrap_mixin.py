@@ -161,8 +161,8 @@ class TestPyTkWrapMixin:
         assert dut.dic_attributes["format"] is None
         assert dut.dic_attributes["index"] is None
         assert dut.dic_attributes["listen_topic"] is None
-        assert dut.dic_attributes["n_columns"] is None
-        assert dut.dic_attributes["n_rows"] is None
+        assert dut.dic_attributes["n_columns"] == 0
+        assert dut.dic_attributes["n_rows"] == 0
         assert dut.dic_attributes["send_topic"] is None
         assert dut.dic_attributes["x_pos"] is None
         assert dut.dic_attributes["y_pos"] is None

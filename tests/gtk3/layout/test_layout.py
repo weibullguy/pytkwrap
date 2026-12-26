@@ -8,7 +8,6 @@
 import pytest
 
 # pytkwrap Package Imports
-# noinspection PyProtectedMember
 from pytkwrap.gtk3._libs import Gtk
 from pytkwrap.gtk3.adjustment import GTK3Adjustment
 from pytkwrap.gtk3.layout import GTK3Layout
@@ -116,3 +115,10 @@ class TestGTK3Layout(BaseGTK3GObjectTests):
         assert dut.get_property("vscroll_policy") == Gtk.ScrollablePolicy.NATURAL
         assert dut.get_property("width") == 250
         assert dut.get_size() == (250, 215)
+
+    @pytest.mark.unit
+    def test_bin_window(self):
+        dut = self.make_dut()
+
+        # The bin window can only be retrieved if the GTK3Layout is realized.
+        assert dut.bin_window is None
