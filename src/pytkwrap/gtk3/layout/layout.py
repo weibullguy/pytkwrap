@@ -1,17 +1,25 @@
 """The pytkwrap GTK3Layout module.
 
-.. author:: Doyle Rowland
-.. copyright:: Since 2007, all rights reserved.
+Convenience wrapper for working with Gtk.Layout.
+
+.. moduleauthor:: Doyle "weibullguy" Rowland
 """
 
+from __future__ import annotations
+
 # Standard Library Imports
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING
 
 # pytkwrap Package Imports
-from pytkwrap.gtk3._libs import Gtk
+from pytkwrap.gtk3._libs import Gdk, Gtk
 from pytkwrap.gtk3.adjustment import GTK3Adjustment
 from pytkwrap.gtk3.container.container import GTK3ContainerMixin
 from pytkwrap.gtk3.mixins import GTK3WidgetProperties
+
+if TYPE_CHECKING:
+    # pytkwrap Local Imports
+    from ._protocols import _LayoutHost
 
 
 class GTK3LayoutMixin(GTK3ContainerMixin):
@@ -21,6 +29,17 @@ class GTK3LayoutMixin(GTK3ContainerMixin):
     ----------
     _GTK3_LAYOUT_PROPERTIES : GTK3WidgetProperties
         Properties specific to GTK3Layout and their default values.
+
+    Notes
+    -----
+    The following Gtk.Layout methods are not wrapped in a convenience layer, but may
+    be called directly:
+
+        * move(child_widget, x, y)
+        * put(child_widget, x, y)
+
+    Refer to https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/Layout.html for details
+    on these methods.
     """
 
     _GTK3_LAYOUT_PROPERTIES = GTK3WidgetProperties(
@@ -40,8 +59,10 @@ class GTK3LayoutMixin(GTK3ContainerMixin):
         self.dic_properties.update(self._GTK3_LAYOUT_PROPERTIES)
 
     def do_set_properties(
-        self,
-        properties: Mapping[str, object] | list[list | tuple],
+        self: _LayoutHost,
+        properties: (
+            Mapping[str, object] | Sequence[list[str | object] | tuple[str, object]]
+        ),
     ) -> None:
         """Set the values of the GTK3Layout-specific properties.
 
@@ -52,7 +73,7 @@ class GTK3LayoutMixin(GTK3ContainerMixin):
             tuples with the property values to set for the GTK3Layout.
         """
         # Update the property dictionary.
-        super().do_set_properties(properties)
+        super().do_set_properties(properties)  # type: ignore[safe-super] # ty: ignore[invalid-super-argument] # pylint: disable=line-too-long
 
         self.set_hscroll_policy(self.dic_properties["hscroll_policy"])
         self.set_size(self.dic_properties["width"], self.dic_properties["height"])
@@ -60,10 +81,13 @@ class GTK3LayoutMixin(GTK3ContainerMixin):
 
         # Gtk.Layout.set_hadjustment() and Gtk.Layout.set_vadjustment() are deprecated,
         # so the adjustments are set through the GObject properties instead.
-        for _property in ["hadjustment", "vadjustment"]:
-            self.set_property(
-                _property.replace("_", "-"), self.dic_properties[_property]
-            )
+        self.set_property("hadjustment", self.dic_properties["hadjustment"])
+        self.set_property("vadjustment", self.dic_properties["vadjustment"])
+
+    @property
+    def bin_window(self: _LayoutHost) -> Gdk.Window | None:
+        """The bin window of the layout."""
+        return self.get_bin_window()
 
 
 class GTK3Layout(Gtk.Layout, GTK3LayoutMixin):

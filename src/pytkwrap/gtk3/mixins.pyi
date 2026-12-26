@@ -204,7 +204,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     horizontal_alignment: str
     hover_expand: bool
     hover_selection: bool
-    hscroll_policy: Gtk.ScrollablePolicy | None
+    hscroll_policy: Gtk.ScrollablePolicy
     hscrollbar_policy: Gtk.PolicyType | None
     icon: str | None
     icons: list[str] | None
@@ -539,7 +539,7 @@ class GTK3WidgetProperties(TypedDict, total=False):
     visible_submenu: str | None
     visible_vertical: bool
     visibility: bool
-    vscroll_policy: Gtk.ScrollablePolicy | None
+    vscroll_policy: Gtk.ScrollablePolicy
     vscrollbar_policy: Gtk.PolicyType | None
     website: str | None
     website_label: str | None
